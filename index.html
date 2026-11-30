@@ -1152,6 +1152,19 @@ var intro=document.getElementById("s-intro");
   var artMat=new T.MeshBasicMaterial({color:0xffffff});
   var backMat=new T.MeshStandardMaterial({color:0x0c0c0e,roughness:.8});
   var body, art, edge, W=9,H=20,D=4, curModel="v";
+  var gapMat=new T.MeshBasicMaterial({color:0xffffff}), _backTex=null;
+  function backTex(){
+    if(_backTex) return _backTex;
+    var c=document.createElement("canvas"); c.width=256; c.height=1024; var x=c.getContext("2d");
+    x.fillStyle="#f7f6f1"; x.fillRect(0,0,256,1024);
+    var g=new Path2D(GHOST_D);
+    function emb(draw){ x.save(); x.strokeStyle="rgba(255,255,255,.9)"; x.translate(-2,-2); draw(); x.restore(); x.save(); x.strokeStyle="rgba(120,112,95,.55)"; x.translate(2,2); draw(); x.restore(); x.save(); x.strokeStyle="#cfcabb"; draw(); x.restore(); }
+    x.lineJoin="round"; x.lineWidth=5;
+    emb(function(){ x.save(); x.translate(128,190); x.scale(2.1,2.1); x.translate(-50,-50); x.lineWidth=4; x.stroke(g); x.restore(); });
+    x.font="900 132px 'Arial Rounded MT Bold','Nunito','Arial Black',Arial,sans-serif"; x.textAlign="center"; x.textBaseline="middle";
+    emb(function(){ x.save(); x.translate(128,640); x.rotate(-Math.PI/2); x.lineWidth=6; x.strokeText("LUMENS",0,0); x.restore(); });
+    var t=new T.CanvasTexture(c); if(T.SRGBColorSpace) t.colorSpace=T.SRGBColorSpace; t.anisotropy=8; _backTex=t; return t;
+  }
   var loader=new T.TextureLoader(), texCache={};
   function build(fmt){
     if(body){ lamp.remove(body); lamp.remove(art); lamp.remove(edge); }
@@ -1159,18 +1172,22 @@ var intro=document.getElementById("s-intro");
     W=M.w; H=M.h; D=M.d; var b=0.7;
     body=new T.Group();
     var shell=new T.Mesh(new T.BoxGeometry(W,H,D-0.02),[frameMat,frameMat,frameMat,frameMat,frameMat,new T.MeshBasicMaterial({visible:false})]); body.add(shell);
-    // moldura traseira (anel preto em volta do vão)
+    // traseira: frame preto com janela branca estreita (cantos chanfrados), fantasminha e LUMENS em relevo
+    var vert=H>=W, ww=(vert?W:H)*0.34, wh=(vert?H:W)*0.6, wW=vert?ww:wh, wH=vert?wh:ww, ch=Math.min(wW,wH)*0.18, wy=vert?-H*0.04:0;
+    function chamf(sh,x0,y0,x1,y1,c,rev){ var p=rev?[[x0+c,y0],[x0,y0+c],[x0,y1-c],[x0+c,y1],[x1-c,y1],[x1,y1-c],[x1,y0+c],[x1-c,y0]]:[[x0+c,y0],[x1-c,y0],[x1,y0+c],[x1,y1-c],[x1-c,y1],[x0+c,y1],[x0,y1-c],[x0,y0+c]]; sh.moveTo(p[0][0],p[0][1]); for(var i=1;i<p.length;i++) sh.lineTo(p[i][0],p[i][1]); sh.lineTo(p[0][0],p[0][1]); }
     var ringS=new T.Shape(); ringS.moveTo(-W/2,-H/2); ringS.lineTo(W/2,-H/2); ringS.lineTo(W/2,H/2); ringS.lineTo(-W/2,H/2); ringS.lineTo(-W/2,-H/2);
-    var hole=new T.Path(); hole.moveTo(-W/2+b,-H/2+b); hole.lineTo(-W/2+b,H/2-b); hole.lineTo(W/2-b,H/2-b); hole.lineTo(W/2-b,-H/2+b); hole.lineTo(-W/2+b,-H/2+b); ringS.holes.push(hole);
+    var hole=new T.Path(); chamf(hole,-wW/2,wy-wH/2,wW/2,wy+wH/2,ch,true); ringS.holes.push(hole);
     var ring=new T.Mesh(new T.ShapeGeometry(ringS),new T.MeshStandardMaterial({color:0x0c0c0e,roughness:.8,side:T.DoubleSide})); ring.position.z=-D/2; body.add(ring);
     art=new T.Mesh(new T.PlaneGeometry(W-b*2,H-b*2),artMat); art.position.z=D/2+0.02;
-    // fresta de luz na base (LED)
-    // costas: vão branco recuado (como a peça real); base toda preta
     edge=new T.Group();
-    var gap=new T.Mesh(new T.PlaneGeometry(W-b*2,H-b*2),new T.MeshBasicMaterial({color:0xf3f1ea})); gap.position.z=-D/2+0.35; gap.rotation.y=Math.PI;
+    var gapS=new T.Shape(); chamf(gapS,-wW/2,-wH/2,wW/2,wH/2,ch,false);
+    var gapG=new T.ShapeGeometry(gapS); var uv=gapG.attributes.uv, pos=gapG.attributes.position;
+    for(var i=0;i<uv.count;i++){ var u=(pos.getX(i)+wW/2)/wW, v=(pos.getY(i)+wH/2)/wH; if(vert) uv.setXY(i,u,v); else uv.setXY(i,1-v,u); }
+    gapMat.map=backTex(); gapMat.needsUpdate=true;
+    var gap=new T.Mesh(gapG,gapMat); gap.rotation.y=Math.PI; gap.position.set(0,wy,-D/2+0.3);
     var wallM=new T.MeshStandardMaterial({color:0x121214,roughness:.6,side:T.DoubleSide});
-    [[W-b*2,0.35,0,(H-b*2)/2],[W-b*2,0.35,0,-(H-b*2)/2]].forEach(function(p){ var m=new T.Mesh(new T.PlaneGeometry(p[0],p[1]),wallM); m.rotation.x=Math.PI/2; m.position.set(0,p[3],-D/2+0.175); edge.add(m); });
-    [[(W-b*2)/2],[-(W-b*2)/2]].forEach(function(p){ var m=new T.Mesh(new T.PlaneGeometry(0.35,H-b*2),wallM); m.rotation.y=Math.PI/2; m.position.set(p[0],0,-D/2+0.175); edge.add(m); });
+    [[wW,wy+wH/2],[wW,wy-wH/2]].forEach(function(p){ var m=new T.Mesh(new T.PlaneGeometry(p[0],0.3),wallM); m.rotation.x=Math.PI/2; m.position.set(0,p[1],-D/2+0.15); edge.add(m); });
+    [wW/2,-wW/2].forEach(function(x){ var m=new T.Mesh(new T.PlaneGeometry(0.3,wH),wallM); m.rotation.y=Math.PI/2; m.position.set(x,wy,-D/2+0.15); edge.add(m); });
     edge.add(gap);
     lamp.add(body); lamp.add(art); lamp.add(edge);
     lamp.position.y=H/2-6;
@@ -1198,7 +1215,7 @@ var intro=document.getElementById("s-intro");
     var c=new T.Color(TEMPS[temp]);
     var lvl=.25+.75*power;
     artMat.color.copy(new T.Color(0xffffff).lerp(c,.55)).multiplyScalar(lvl);
-    if(edge.material) edge.material.color.copy(c).multiplyScalar(lvl);
+    gapMat.color.copy(new T.Color(0xffffff).lerp(c,.6)).multiplyScalar(.55+.45*power);
     glow.color.copy(c); glow.intensity=2.4*power;
     floorMat.color.copy(c).multiplyScalar(.55*power);
   }
