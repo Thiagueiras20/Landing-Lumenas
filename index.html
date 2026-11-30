@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumens Box</title>
+<meta name="description" content="Luminárias de LED com o seu personagem favorito e envio para todo o Brasil. Gire a luminária em 3D, veja as coleções e descubra qual combina com você.">
+<meta name="theme-color" content="#46bccf">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lumens Box: ilumine o que te move">
+<meta property="og:description" content="Luminárias de LED com envio para todo o Brasil. GTA 6, Naruto, Jujutsu, Pokémon, Dragon Ball e personalizadas com foto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 6 84 94'%3E%3Cg fill='%23fbc42d'%3E%3Cpath d='M21 44C21 24 34 13 50 13C66 13 79 24 79 44L79 61C79 65.5 76.5 68 73 68C69.5 68 67 65.5 67 62L67 58C67 55 62 55 62 58L62 70C62 74 59.5 76 57 76C54.5 76 52 74 52 70L52 63C52 60 47 60 47 63L47 82C47 86 44.5 88 41.5 88C38.5 88 36 86 36 82L36 58C36 55 31 55 31 58L31 60C31 64 28.5 66 26 66C23.5 66 21 64 21 60Z'/%3E%3Crect x='19' y='69.5' width='12.5' height='15' rx='6.2'/%3E%3Ccircle cx='57' cy='87' r='6.6'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='41' cy='37' r='4.6'/%3E%3Ccircle cx='59' cy='37' r='4.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Lumens Box — loja de verdade, não página de IA.
+   Papel creme + azul-marinho da marca; turquesa e amarelo só onde a marca vive (abertura, quiz, fantasminha).
+   Escuro apenas onde a luz importa: o visor 3D e o vídeo ("o quarto apagado").
+   Tipos: Gabarito (títulos, em frase normal, sem caixa alta) + Instrument Sans (texto). Grade de 8px. */
+:root{
+  --paper:#f6f1e7; --paper-2:#ede5d4; --card:#fffdf8;
+  --ink:#0b3e5c; --ink-2:#134a63; --ink-3:#2f6a80;
+  --sun:#fbc42d; --sun-deep:#e5a90d;
+  --sea:#46bccf; --sea-deep:#1f8396;
+  --night:#082233; --night-2:#0f3249;
+  --tint:#8ad6e2; --tint-2:rgba(255,255,255,.42); --tint-3:rgba(255,255,255,.7);
+  --lift:inset 0 1px 0 rgba(255,255,255,.55);
+  --line:rgba(11,62,92,.12); --line-2:rgba(11,62,92,.24);
+  --display:"Gabarito","Trebuchet MS",sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --gl:max(20px,env(safe-area-inset-left,0px)); --gr:max(20px,env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--sea);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,canvas{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0;text-wrap:pretty}
+h1,h2,h3,h4{margin:0;font-family:var(--display);text-wrap:balance}
+:focus-visible{outline:3px solid var(--sea-deep);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+section{padding-block:80px;position:relative}
+
+/* títulos */
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--body);color:var(--ink-2)}
+.kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.title{font-weight:800;font-size:clamp(32px,7vw,56px);line-height:1.02;letter-spacing:-.03em;margin-top:12px}
+.mark{background:linear-gradient(transparent 60%,var(--sun) 60%,var(--sun) 92%,transparent 92%);padding-inline:.06em}
+.lead{color:var(--ink-2);font-size:17px;max-width:52ch;margin-top:16px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .14s var(--ease),background-color .2s,border-color .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-sun:hover{background:#ffd04d}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#0e4b6f}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- 1. ABERTURA (turquesa, o fundo do mascote) ---------- */
+.hero{padding:0 0 32px;text-align:center;position:relative;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+.crowd{position:absolute;inset:0;pointer-events:none;z-index:0}
+.crowd img{position:absolute;height:auto;opacity:.95}
+@media(max-width:859px){.crowd{display:none}}
+.hero .top{text-align:left}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 var(--display);letter-spacing:-.02em}
+.brand svg{width:30px;height:34px}
+.top nav{display:flex;align-items:center;gap:24px;font-weight:600;font-size:15px}
+.top nav a.nl{text-decoration:none;display:none}
+@media(min-width:860px){.top nav a.nl{display:inline}}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+.hero-grid{display:flex;flex-direction:column;align-items:center}
+#ghostSpot{height:250px;width:100%}
+#ghostEnd{height:150px;width:100%}
+@media(max-width:599px){#ghostEnd{height:210px}}
+@media(min-width:860px){#ghostSpot{height:300px}}
+.hero h1{font-weight:900;font-size:clamp(64px,18vw,128px);line-height:.88;letter-spacing:-.045em}
+.hero .tagl{font:600 16px/1.3 var(--body);color:#fff;margin-bottom:14px}
+.hero .lead{color:#123f55;font-size:18px;margin:20px auto 0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;justify-content:center}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:28px;font-size:14px;font-weight:600;color:#123f55}
+.facts span{display:inline-flex;align-items:center;gap:6px}
+.hero .btn-line{box-shadow:inset 0 0 0 1.5px rgba(11,62,92,.4)}
+
+/* ---------- FANTASMINHA ---------- */
+#ghost{position:fixed;left:0;top:0;width:220px;height:251px;z-index:40;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(11,62,92,.22));-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#ghost svg{width:100%;height:100%;overflow:visible}
+#ghost .drop{animation:drip 2.6s cubic-bezier(.45,0,.55,1) infinite;transform-box:fill-box}
+#ghost .d2{animation-delay:-1.3s}
+@keyframes drip{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+#ghost .lid{transform-origin:center;transform-box:fill-box;transition:transform .08s}
+#ghost.blink .lid{transform:scaleY(.1)}
+#bubble{position:fixed;z-index:41;max-width:230px;background:var(--ink);color:var(--paper);font:600 14px/1.35 var(--body);padding:10px 14px;border-radius:16px;box-shadow:0 10px 24px -10px rgba(11,62,92,.6);opacity:0;transform:translateY(6px) scale(.97);transition:opacity .2s,transform .2s var(--ease);pointer-events:none}
+#bubble.on{opacity:1;transform:none}
+
+
+/* ---------- 2. 3D ---------- */
+.stage{display:grid;gap:24px;align-items:center;margin-top:32px}
+@media(min-width:900px){.stage{grid-template-columns:1.25fr 1fr;gap:48px}}
+.viewer{position:relative;aspect-ratio:1/1.05;max-height:620px;width:100%;border-radius:28px;overflow:hidden;background:radial-gradient(55% 42% at 50% 56%,rgba(8,34,51,.55),rgba(8,34,51,.18) 55%,rgba(8,34,51,0) 78%)}
+#lamp3d{width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#lamp3d:active{cursor:grabbing}
+.hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);background:var(--tint-2);padding:8px 14px;border-radius:999px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.dims{position:absolute;top:16px;left:16px;z-index:2;font:600 13px/1 var(--body);color:var(--night);background:var(--sun);padding:8px 10px;border-radius:8px}
+.ctrls{display:flex;flex-direction:column;gap:24px;background:var(--tint);border-radius:28px;padding:24px;box-shadow:var(--lift)}
+.ctrl label,.ctrl .lb{display:block;font:600 14px/1 var(--body);color:var(--ink-2);margin-bottom:12px}
+.arts{display:flex;gap:8px;flex-wrap:wrap}
+.arts button{width:56px;height:56px;border-radius:14px;border:0;padding:0;overflow:hidden;cursor:pointer;background:var(--tint-2);transition:transform .15s var(--ease)}
+.arts button img{width:100%;height:100%;object-fit:cover}
+.arts button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--tint),0 0 0 5px var(--ink);transform:translateY(-2px)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:0;box-shadow:none;background:var(--tint-2);color:var(--ink);border-radius:999px;padding:12px 16px;font:600 14px/1 var(--body);cursor:pointer;display:flex;align-items:center;gap:8px;transition:background-color .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
+.seg i{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.three-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#c9d6de}
+
+/* ---------- 3. VÍDEO (o quarto apagado) ---------- */
+
+.vid{display:grid;gap:40px;align-items:center}
+@media(min-width:820px){.vid{grid-template-columns:auto 1fr;gap:64px}}
+.phone{width:min(300px,76vw);aspect-ratio:9/16;border-radius:36px;overflow:hidden;border:7px solid var(--ink);box-shadow:0 24px 40px -18px rgba(8,34,51,.6);margin-inline:auto;background:#000}
+.phone video{width:100%;height:100%;object-fit:cover}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px}
+.specs div{background:var(--tint);border-radius:20px;padding:16px;box-shadow:var(--lift)}
+.specs b{display:block;font:800 22px/1.1 var(--display);color:var(--ink)}
+.specs span{font-size:14px;color:var(--ink-2)}
+
+/* ---------- 4. COLEÇÕES EM LEQUE ---------- */
+.fans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px;margin-top:40px}
+@media(min-width:720px){.fans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.fans{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fan{display:block;text-decoration:none;text-align:center;position:relative;z-index:0}
+.fan:hover,.fan.open{z-index:1}
+.deck{position:relative;height:clamp(170px,46vw,240px);margin-bottom:16px}
+.deck .c{position:absolute;left:50%;top:50%;width:56%;aspect-ratio:1/1.25;border-radius:14px;overflow:hidden;background:var(--ink);border:3px solid var(--card);box-shadow:0 12px 24px -10px rgba(11,62,92,.45);transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
+.deck .c img{width:100%;height:100%;object-fit:cover}
+.deck .c:nth-of-type(1){transform:translate(-50%,-50%) rotate(-9deg) translateX(-14%)}
+.deck .c:nth-of-type(2){transform:translate(-50%,-50%) rotate(9deg) translateX(14%)}
+.deck .c:nth-of-type(3){transform:translate(-50%,-50%) rotate(0deg);z-index:2}
+.fan:hover .c:nth-of-type(1),.fan.open .c:nth-of-type(1){transform:translate(-50%,-48%) rotate(-14deg) translateX(-30%)}
+.fan:hover .c:nth-of-type(2),.fan.open .c:nth-of-type(2){transform:translate(-50%,-48%) rotate(14deg) translateX(30%)}
+.fan:hover .c:nth-of-type(3),.fan.open .c:nth-of-type(3){transform:translate(-50%,-56%) scale(1.04)}
+.c.ph.front{background:var(--sun);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px}
+.c.ph svg{width:40%;height:auto}
+.c.ph.masc{background:#46bccf}
+.c.ph.masc img{position:static;width:62%;height:auto;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(11,62,92,.25))}
+.c.ph.masc span{color:#0b3e5c}
+.stk{position:absolute;pointer-events:none;height:auto;filter:drop-shadow(0 8px 12px rgba(4,26,40,.35))}
+.pers .stk{width:78px;top:10px;right:12px;transform:rotate(10deg)}
+.faq-wrap{position:relative;max-width:760px;margin-top:72px}
+.faq-wrap .faq{margin-top:0}
+.faq-wrap .stk{width:84px;top:-62px;right:22px;transform:rotate(-6deg)}
+.qres-stk{display:block;width:84px;height:auto;margin:0 auto 6px}
+.c.ph span{font:800 17px/1.05 var(--display);color:var(--ink);text-align:center;letter-spacing:-.01em}
+.fan h3{font-weight:800;font-size:21px;line-height:1.1;letter-spacing:-.02em;position:relative;z-index:6}
+.fan .go{display:inline-block;margin-top:6px;font:600 14px/1 var(--body);color:var(--ink-2);position:relative;z-index:6}
+.fan:hover .go{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:4px}
+.badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:5;background:var(--ink);color:var(--sun);font:700 12px/1 var(--body);padding:7px 10px;border-radius:999px;white-space:nowrap}
+
+/* ---------- 5. POR QUE LUMENS ---------- */
+.feats{display:grid;gap:16px;margin-top:40px}
+@media(min-width:760px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.feat.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
+.feat{background:var(--tint);border-radius:28px;overflow:hidden;box-shadow:var(--lift)}
+.art-slot{aspect-ratio:16/10;margin:8px 8px 0;border-radius:22px;background:var(--tint-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--ink-2);font-size:13px;font-weight:600}
+.feat.wide .art-slot{aspect-ratio:auto;min-height:260px;margin:8px}
+.art-slot svg{width:56px;height:auto;opacity:.9}
+.feat .tx{padding:24px}
+.feat h3{font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.feat p{color:var(--ink-2);margin-top:8px}
+.modes{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.modes li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.modes i{width:28px;height:28px;border-radius:50%;margin-top:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.modes b{display:block;font-weight:700}
+.modes span{color:var(--ink-2);font-size:15px}
+.todo{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;color:var(--ink);background:var(--sun);padding:4px 8px;border-radius:6px}
+
+/* ---------- 6. PERSONALIZADA + QUIZ (faixa turquesa) ---------- */
+.duo{display:grid;gap:16px;margin-top:32px}
+@media(min-width:900px){.duo{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.card{background:var(--tint);border-radius:28px;padding:24px;position:relative;overflow:hidden;box-shadow:var(--lift)}
+.pers img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:16px;margin-bottom:20px}
+.pers h3,.quiz h3{font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.05}
+.pers p{color:var(--ink-2);margin-top:8px}
+.pers .btn{margin-top:20px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qtop .n{font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 24px}
+.steps i{height:6px;border-radius:6px;background:rgba(11,62,92,.14);transition:background-color .3s}
+.steps i.on{background:var(--ink)}
+.q{font:800 22px/1.2 var(--display);letter-spacing:-.015em;margin-bottom:16px}
+.opts{display:grid;gap:8px}
+.opts button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;text-align:left;background:var(--tint-2);border:0;box-shadow:inset 0 0 0 1.5px transparent;border-radius:16px;padding:12px 16px 12px 12px;color:var(--ink);font:600 16px/1.3 var(--body);cursor:pointer;min-height:60px;transition:box-shadow .15s,transform .14s var(--ease),background-color .15s}
+.opts button:hover{box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--tint-3)}
+.opts button:active{transform:scale(.98)}
+.opts .ic{width:40px;height:40px;border-radius:12px;background:var(--tint-3);display:grid;place-items:center;font-size:20px}
+.opts .ar{color:var(--ink-3);font-size:18px}
+.back{background:none;border:0;padding:8px 0;margin-top:12px;color:var(--ink-2);font:600 14px var(--body);cursor:pointer}
+.back:hover{color:var(--ink)}
+.result{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}
+.result .deck{height:150px;margin:0}
+.result .deck .c{width:70%}
+.result p{color:var(--ink-2);font-size:15px}
+.result h4{font-weight:800;font-size:30px;letter-spacing:-.025em;line-height:1.05;margin-top:4px}
+.res-ctas{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:20px}
+.lead-form{margin-top:24px;padding-top:24px;border-top:1px solid rgba(11,62,92,.14)}
+.lead-form label{font-weight:700;font-size:16px;display:block;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 200px;min-width:0;width:100%;min-height:52px;border-radius:14px;border:0;box-shadow:none;background:var(--tint-3);color:var(--ink);padding:0 16px;font:500 16px var(--body)}
+.row input:focus{box-shadow:inset 0 0 0 2px var(--ink);outline:none}
+.fine{font-size:12px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+.ok{color:var(--sea-deep);font-weight:600;margin-top:10px;font-size:14px}
+.linkbtn{background:none;border:0;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:600 14px var(--body);padding:8px 0}
+
+/* ---------- 7. PROVA + DÚVIDAS ---------- */
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px;border-top:1px solid var(--line)}
+@media(min-width:760px){.proof{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.proof div{padding:20px 16px 20px 0;border-bottom:1px solid var(--line)}
+.proof b{display:block;font:800 34px/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.proof span{color:var(--ink-2);font-size:14px}
+.faq{margin-top:40px;max-width:760px;background:var(--tint);border-radius:28px;padding:4px 24px;box-shadow:var(--lift)}
+.faq details:last-child{border-bottom:0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--paper-2);font:600 18px/1 var(--body);transition:transform .2s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-2);padding-bottom:20px;max-width:62ch}
+
+footer{color:var(--ink-2);border-top:1px solid var(--line-2);padding-block:48px calc(120px + env(safe-area-inset-bottom,0px));font-size:14px;margin-top:40px;text-align:center}
+footer .wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+footer .brand{color:var(--ink);font-size:24px}
+footer .brand svg{width:36px;height:41px}
+.soc{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;font-weight:600;color:var(--ink)}
+.soc a{text-decoration:none}
+.soc a:hover{text-decoration:underline}
+
+.cta-row{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.assure{font-size:14px;color:var(--ink-2)}
+.ctrls .assure{margin-top:-12px;text-align:center}
+.closing{padding-block:40px 72px;text-align:center}
+.closing-in{display:flex;flex-direction:column;align-items:center;gap:20px}
+.closing .cg{width:72px;height:auto}
+/* barra fixa */
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);z-index:30;transition:transform .4s var(--ease);width:min(420px,calc(100% - 32px))}
+.dock.on{transform:translate(-50%,0)}
+.dock .btn{width:100%;box-shadow:0 12px 28px -10px rgba(11,62,92,.55)}
+
+.rv{transition:transform .6s var(--ease),opacity .6s}
+.js .rv.pre{opacity:.001;transform:translateY(20px)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv.pre{opacity:1;transform:none}
+}
+
+/* ---------- REMONTAGEM 16/11: turquesa com textura, faixas marinho com onda (banner), cor nos números ---------- */
+body{background-color:#46bccf;background-image:radial-gradient(60% 40% at 50% 0%,rgba(255,255,255,.18),rgba(255,255,255,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E %3Ccircle cx='70' cy='80' r='58' fill='%23ffffff' fill-opacity='.07'/%3E %3Ccircle cx='330' cy='300' r='72' fill='%23ffffff' fill-opacity='.06'/%3E %3Ccircle cx='300' cy='70' r='26' fill='%230b3e5c' fill-opacity='.06'/%3E %3Ccircle cx='120' cy='330' r='34' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='3'/%3E %3Cpath d='M215 175l26 44h-52z' fill='%230b3e5c' fill-opacity='.07'/%3E %3Cpath d='M378 168l14 24h-28z' fill='none' stroke='%23ffffff' stroke-opacity='.2' stroke-width='2.5' stroke-linejoin='round'/%3E %3Crect x='30' y='215' width='22' height='22' rx='5' transform='rotate%2818 41 226%29' fill='none' stroke='%230b3e5c' stroke-opacity='.10' stroke-width='2.5'/%3E %3Cpath d='M250 380v14M243 387h14' stroke='%23ffffff' stroke-opacity='.3' stroke-width='2.5' stroke-linecap='round'/%3E %3Cpath d='M168 40v12M162 46h12' stroke='%23fbc42d' stroke-opacity='.45' stroke-width='2.5' stroke-linecap='round'/%3E %3Cpath d='M398 380v10M393 385h10' stroke='%23fbc42d' stroke-opacity='.4' stroke-width='2.2' stroke-linecap='round'/%3E %3Cg fill='%23ffffff' fill-opacity='.22'%3E%3Ccircle cx='190' cy='120' r='3'/%3E%3Ccircle cx='395' cy='40' r='2.5'/%3E%3Ccircle cx='60' cy='395' r='3'/%3E%3Ccircle cx='270' cy='250' r='2.2'/%3E%3Ccircle cx='20' cy='150' r='2'/%3E%3C/g%3E %3C/svg%3E");background-size:100% 1000px,420px 420px;background-repeat:no-repeat,repeat}
+section{padding-block:96px}
+.wrap>.rv:first-child{text-align:center;display:flex;flex-direction:column;align-items:center}
+.wrap>.rv:first-child .lead{margin-inline:auto}
+.kicker{background:rgba(255,255,255,.5);color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:700;box-shadow:0 2px 0 rgba(11,62,92,.08)}
+.kicker::before{display:none}
+.title{margin-top:14px}
+.lead{margin-top:10px}
+.mark{background:#ffd866;border-radius:.18em;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gold{background:linear-gradient(100deg,#e89a00 0%,#fbc42d 25%,#fff3b8 42%,#ffd23d 58%,#e89a00 80%,#fbc42d 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite;filter:drop-shadow(0 0 14px rgba(251,196,45,.45))}
+@keyframes shine{to{background-position:-220% 0}}
+.tw{display:inline-block;animation:tw 2.2s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(1.25) rotate(12deg);opacity:.75}}
+/* botões */
+.btn-gold{position:relative;overflow:hidden;background:linear-gradient(135deg,#ffe58a 0%,#fbc42d 42%,#e9a400 100%);color:#0b3e5c;font-weight:700;box-shadow:0 10px 24px -8px rgba(201,138,0,.8),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(160,100,0,.25)}
+.btn-gold::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-shop{background:#ee4d2d;color:#fff;font-weight:700;font-size:17px;min-height:58px;padding:0 30px;box-shadow:0 12px 26px -8px rgba(238,77,45,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-shop:hover{background:#f25a3b}
+.btn-line{background:rgba(255,255,255,.35)}
+/* abertura */
+.hero .tagl{font:800 clamp(20px,3.4vw,28px)/1.2 var(--display);color:#fbc42d;margin:18px 0 0;letter-spacing:-.01em;text-shadow:0 2px 0 #0b3e5c,0 0 18px rgba(11,62,92,.25);-webkit-text-stroke:.5px #0b3e5c}
+.hero .lead{margin-top:16px}
+.facts{gap:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#0b3e5c;color:#e9f6f9;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 6px 14px -8px rgba(11,62,92,.6)}
+.chip b{font-weight:800;color:#fff}
+.stars{font-style:normal;color:#fbc42d;letter-spacing:1px}
+.c-o{color:#ff8a5c!important}.c-g{color:#7be3a0!important}.c-t{color:#46bccf!important}
+.crowd img{opacity:1;filter:drop-shadow(0 4px 6px rgba(11,62,92,.18))}
+/* faixas marinho */
+.band{--ink:#f3f8fa;--ink-2:#bdd6e1;--ink-3:#8fb2c3;--paper:#0b3e5c;--tint:#124c70;--tint-2:rgba(255,255,255,.07);--tint-3:rgba(255,255,255,.13);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.26);--lift:inset 0 1px 0 rgba(255,255,255,.08);
+  color:var(--ink);background-color:#0b3e5c;background-image:BANDurl("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E %3Ccircle cx='70' cy='80' r='58' fill='%23ffffff' fill-opacity='.07'/%3E %3Ccircle cx='330' cy='300' r='72' fill='%23ffffff' fill-opacity='.06'/%3E %3Ccircle cx='300' cy='70' r='26' fill='%230b3e5c' fill-opacity='.06'/%3E %3Ccircle cx='120' cy='330' r='34' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='3'/%3E %3Cpath d='M215 175l26 44h-52z' fill='%230b3e5c' fill-opacity='.07'/%3E %3Cpath d='M378 168l14 24h-28z' fill='none' stroke='%23ffffff' stroke-opacity='.2' stroke-width='2.5' stroke-linejoin='round'/%3E %3Crect x='30' y='215' width='22' height='22' rx='5' transform='rotate%2818 41 226%29' fill='none' stroke='%230b3e5c' stroke-opacity='.10' stroke-width='2.5'/%3E %3Cpath d='M250 380v14M243 387h14' stroke='%23ffffff' stroke-opacity='.3' stroke-width='2.5' stroke-linecap='round'/%3E %3Cpath d='M168 40v12M162 46h12' stroke='%23fbc42d' stroke-opacity='.45' stroke-width='2.5' stroke-linecap='round'/%3E %3Cpath d='M398 380v10M393 385h10' stroke='%23fbc42d' stroke-opacity='.4' stroke-width='2.2' stroke-linecap='round'/%3E %3Cg fill='%23ffffff' fill-opacity='.22'%3E%3Ccircle cx='190' cy='120' r='3'/%3E%3Ccircle cx='395' cy='40' r='2.5'/%3E%3Ccircle cx='60' cy='395' r='3'/%3E%3Ccircle cx='270' cy='250' r='2.2'/%3E%3Ccircle cx='20' cy='150' r='2'/%3E%3C/g%3E %3C/svg%3E");background-size:420px 420px;margin-block:60px}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:60px;background-size:100% 100%;pointer-events:none}
+.band::before{top:-59px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V30C160 0 300 0 480 22S800 60 980 38 1300 2 1440 26V60z' fill='%230b3e5c'/%3E%3C/svg%3E")}
+.band::after{bottom:-59px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0V30C180 58 340 60 520 38S860 0 1040 20 1320 58 1440 32V0z' fill='%230b3e5c'/%3E%3C/svg%3E")}
+.band .kicker{background:rgba(255,255,255,.1);color:#fbc42d;box-shadow:none}
+.band .title{color:#fff}
+.band .mark{background:#fbc42d;color:#0b3e5c}
+.band .seg button[aria-pressed="true"]{background:#fbc42d;color:#0b3e5c}
+.band .arts button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--tint),0 0 0 5px #fbc42d}
+.band input[type=range]{accent-color:#fbc42d}
+.band summary::after{background:var(--tint-3)}
+.band .viewer{background:radial-gradient(55% 42% at 50% 56%,rgba(3,20,31,.6),rgba(3,20,31,.2) 55%,rgba(3,20,31,0) 78%)}
+.band .todo{color:#0b3e5c}
+#s-3d .stage{margin-top:28px}
+/* cartões no turquesa: mais corpo */
+.card,.ctrls{box-shadow:0 18px 40px -24px rgba(11,62,92,.55),inset 0 1px 0 rgba(255,255,255,.55)}
+.band .card,.band .feat,.band .faq,.band .ctrls{box-shadow:0 18px 40px -24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+/* especificações */
+.specs{grid-template-columns:1fr 1fr;gap:10px}
+.specs .sp{background:rgba(255,255,255,.55);border-radius:20px;padding:16px;box-shadow:0 10px 24px -18px rgba(11,62,92,.6)}
+.specs .sp b{font-size:20px}
+.specs small{display:block;font-size:13px;color:var(--ink-2);margin-top:8px}
+.mdots{display:flex;gap:6px;margin-top:10px}.mdots i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(11,62,92,.18)}
+.ibar{display:block;height:10px;border-radius:10px;margin-top:12px;background:linear-gradient(90deg,rgba(251,196,45,.18),#fbc42d);box-shadow:inset 0 0 0 1.5px rgba(11,62,92,.12)}
+.sp-dim{grid-column:1/-1}
+.dim3{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dim3 span{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:92px;flex:1;padding:10px 8px;border-radius:14px;font-size:12px;font-weight:600;color:#0b3e5c}
+.dim3 em{font:800 22px/1 var(--display);font-style:normal}
+.dim3 .d1{background:#46bccf33;box-shadow:inset 0 0 0 2px #1f8396}.dim3 .d1 em{color:#1f8396}
+.dim3 .d2{background:#fbc42d40;box-shadow:inset 0 0 0 2px #e5a90d}.dim3 .d2 em{color:#b07a00}
+.dim3 .d3{background:#ee4d2d1f;box-shadow:inset 0 0 0 2px #ee4d2d}.dim3 .d3 em{color:#d63d1e}
+/* coleções sem foto */
+.c.ph.front small{font:600 12px/1 var(--body);color:#0b3e5c;opacity:.7}
+/* personalizada */
+.why-img{display:block;width:calc(100% - 16px);height:auto;margin:8px 8px 0;aspect-ratio:16/10;object-fit:cover;border-radius:22px;background:var(--tint-2)}
+.feat.wide .why-img{margin:8px;height:auto;align-self:center}
+.pers-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;margin:0 0 20px}
+.acr-strip{display:block;width:calc(100% - 16px);height:auto;align-self:center;margin:8px;aspect-ratio:3/2;object-fit:cover;border-radius:22px}
+.pslot{margin:0 0 20px;aspect-ratio:1.5;border:2px dashed var(--line-2)}
+/* quiz */
+.why{margin-top:14px;font-size:14px;color:var(--ink-2)}
+.alts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--ink-2)}
+.altc{background:rgba(255,255,255,.55);padding:8px 12px;border-radius:999px;font-weight:700;text-decoration:none;color:#0b3e5c}
+.altc:hover{background:#fff}
+/* prova */
+.proof{border-top:0;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.proof div{background:var(--tint);border:0;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.proof .stars,.proof .pic{font-size:18px;font-style:normal}
+.proof b{font-size:34px}
+/* avaliações */
+.revs-head{display:flex;justify-content:space-between;align-items:center;margin-top:48px}
+.revs-head h3{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.revs-nav{display:flex;gap:8px}
+.revs-nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint-3);color:var(--ink);font-size:18px;cursor:pointer}
+.revs-nav button:hover{background:#fbc42d;color:#0b3e5c}
+.revs{display:grid;grid-auto-flow:column;grid-auto-columns:min(320px,82%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 8px;scrollbar-width:none}
+.revs::-webkit-scrollbar{display:none}
+.rev{scroll-snap-align:start;margin:0;background:#fff;color:#0b3e5c;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 30px -20px rgba(0,0,0,.6)}
+.rev .stars{font-size:18px}
+.rev blockquote{margin:0;text-wrap:pretty;overflow-wrap:anywhere;font-size:16px;line-height:1.45;font-weight:500}
+.rfotos{display:flex;gap:8px;flex-wrap:wrap}
+.rfotos img{width:56px;height:56px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 1px rgba(11,62,92,.12)}
+.rav{width:28px;height:28px;border-radius:50%;background:#fbc42d;color:#0b3e5c;display:inline-grid;place-items:center;font:800 13px/1 var(--display);font-style:normal;flex:none}
+.rev figcaption{align-items:center}
+.rev figcaption{margin-top:auto;font-size:13px;color:#2f6a80;display:flex;gap:6px;flex-wrap:wrap}
+.rev figcaption b{color:#0b3e5c}
+.rev.empty blockquote{color:#5b8597;font-style:italic}
+.faq-wrap{margin:40px auto 0}
+@media(min-width:760px){.proof{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* fechamento */
+.closing .title{font-size:clamp(34px,7vw,60px)}
+
+
+/* ajustes 16/11 tarde */
+@media(min-width:860px){.hero h1 br{display:none}.hero h1{font-size:clamp(84px,8.6vw,124px);line-height:.95}#ghostSpot{height:280px}}
+.c-shopee{color:#ff6a3d!important;font-style:normal}
+.c-r{color:#ff5a5f!important}
+.c-g{color:#3ee08f!important}
+.gold{padding-right:.08em;margin-right:-.04em}
+.result{grid-template-columns:120px 1fr}
+.result .deck{height:150px}
+.result .fan{max-width:120px}
+.result .deck .c{width:72%}
+.rtx .qres-stk{width:44px;margin:0 0 6px}
+/* 3D em card */
+.band .viewer{background:radial-gradient(55% 45% at 50% 55%,rgba(70,188,207,.16),rgba(70,188,207,0) 70%),rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -30px rgba(0,0,0,.6)}
+.band .dims{background:rgba(251,196,45,.16);color:#fbc42d;box-shadow:inset 0 0 0 1px rgba(251,196,45,.45);font-weight:700}
+.band .hint{background:rgba(255,255,255,.1);color:#e9f6f9}
+/* modos e medidas */
+.mpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mpills i{font:700 13px/1 var(--body);font-style:normal;padding:8px 12px 8px 26px;border-radius:999px;position:relative;color:#0b3e5c;background:#fff}
+.mpills i::before{content:"";position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%}
+.mpills .mf::before{background:#b9d3ff;box-shadow:0 0 8px 2px #b9d3ff}
+.mpills .mn::before{background:#ffe9b8;box-shadow:0 0 8px 2px #ffd98a}
+.mpills .mq::before{background:#ffb35c;box-shadow:0 0 8px 2px #ffb35c}
+.ibar{background:linear-gradient(90deg,#fff 0%,#ffe9a8 40%,#fbc42d 100%);box-shadow:inset 0 0 0 1.5px rgba(11,62,92,.1)}
+.dim3{background:#fff;border-radius:16px;padding:6px;gap:0;box-shadow:0 8px 20px -14px rgba(11,62,92,.5)}
+.dim3 span{background:none!important;box-shadow:none!important;padding:12px 6px;color:#2f6a80;font-weight:600}
+.dim3 span+span{border-left:1px solid rgba(11,62,92,.1)}
+.dim3 i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px}
+.dim3 i svg{width:18px;height:18px}
+.dim3 .d1 i{background:rgba(70,188,207,.18);color:#1f8396}
+.dim3 .d2 i{background:rgba(251,196,45,.25);color:#b07a00}
+.dim3 .d3 i{background:rgba(238,77,45,.14);color:#d63d1e}
+.dim3 em{color:#0b3e5c!important;font-size:22px}
+/* prova */
+.proof .pf{gap:4px;padding:20px;position:relative;overflow:hidden}
+.proof .pf::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--acc)}
+.pf-y{--acc:#fbc42d}.pf-r{--acc:#ff5a5f}.pf-o{--acc:#ff6a3d}.pf-g{--acc:#3ee08f}
+.pi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--acc);color:#fff;margin-bottom:10px;box-shadow:0 8px 18px -8px var(--acc)}
+.pf-y .pi{color:#0b3e5c}
+.pi svg{width:24px;height:24px}
+.proof .pf b{color:var(--acc);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pf-y b{color:#fff!important}
+.proof .pf b .stars{font-size:16px;letter-spacing:1px}
+.proof .pf em{font-style:normal}
+
+/* novidades: troca de arte e bateria */
+.feat.hl{background:linear-gradient(135deg,#145a82,#124c70 60%);box-shadow:inset 0 0 0 1.5px rgba(251,196,45,.35),0 18px 40px -24px rgba(0,0,0,.5)}
+.newtag{display:inline-block;background:#fbc42d;color:#0b3e5c;font:800 12px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px;margin-bottom:12px}
+.ticks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:30px;color:var(--ink)}
+.ticks li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#3ee08f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b3e5c' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.feat.hl .btn{margin-top:20px}
+.soft{display:block;margin-top:18px;font-size:14px;color:var(--ink-2)}
+.swapviz,.batviz{position:relative;min-height:280px;margin:8px;border-radius:22px;overflow:hidden;background:radial-gradient(60% 60% at 50% 50%,rgba(70,188,207,.22),rgba(70,188,207,0) 70%),rgba(0,0,0,.18)}
+.acr{position:absolute;left:50%;top:46%;border-radius:10px;overflow:hidden;border:3px solid rgba(255,255,255,.85);box-shadow:0 16px 30px -12px rgba(0,0,0,.7);animation:swap 10s var(--ease) infinite}
+.acr.v{height:74%;aspect-ratio:9/20}
+.acr.h{width:min(62%,380px);aspect-ratio:20/9}
+.acr img{width:100%;height:100%;object-fit:cover;display:block}
+.a1{animation-delay:0s}.a2{animation-delay:-7.5s}.a3{animation-delay:-5s}.a4{animation-delay:-2.5s}
+@keyframes swap{
+  0%,20%{left:50%;transform:translate(-50%,-50%) scale(1);z-index:4;opacity:1}
+  25%,45%{left:22%;transform:translate(-50%,-50%) rotate(-9deg) scale(.62);z-index:2;opacity:.8}
+  50%,70%{left:50%;transform:translate(-50%,-50%) scale(.5);z-index:1;opacity:.35}
+  75%,95%{left:78%;transform:translate(-50%,-50%) rotate(9deg) scale(.62);z-index:3;opacity:.8}
+  100%{left:50%;transform:translate(-50%,-50%) scale(1);z-index:4;opacity:1}}
+@media(prefers-reduced-motion:reduce){.acr{animation-duration:30s}}
+.swap-tag,.bat-l{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,255,255,.12);color:#e9f6f9;font:700 13px/1 var(--body);padding:8px 12px;border-radius:999px;white-space:nowrap}
+.batviz{display:grid;place-items:center}
+.bat{position:relative;width:min(240px,62%);aspect-ratio:2.1;border:5px solid #e9f6f9;border-radius:22px;padding:8px;margin-bottom:30px}
+.bat::after{content:"";position:absolute;right:-16px;top:50%;width:10px;height:36%;transform:translateY(-50%);background:#e9f6f9;border-radius:0 6px 6px 0}
+.bat i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,#3ee08f,#7bf0b6);animation:charge 3.6s ease-in-out infinite;box-shadow:0 0 24px rgba(62,224,143,.55)}
+@keyframes charge{0%{width:18%}70%,100%{width:100%}}
+.bat b{position:absolute;inset:0;display:grid;place-items:center;font:900 40px/1 var(--display);color:#0b3e5c;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+@media(min-width:760px){.feat.hl .swapviz,.feat.hl .batviz{min-height:340px}}
+
+/* ---------- V2: menu lateral, páginas, carrinho ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(70,188,207,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:box-shadow .25s}
+.topbar .top{padding-block:10px}
+.topbar.sc{box-shadow:0 8px 24px -14px rgba(11,62,92,.55)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:51;background:#46bccf}
+
+[data-page]{display:none}
+body[data-route="home"] [data-page~="home"],body[data-route="porque"] [data-page~="porque"],body[data-route="personalizada"] [data-page~="personalizada"],body[data-route="quiz"] [data-page~="quiz"],body[data-route="duvidas"] [data-page~="duvidas"]{display:block}
+body:not([data-route]) [data-page~="home"]{display:block}
+.top{position:relative}
+.burger{width:44px;height:44px;border:0;border-radius:14px;background:#0b3e5c;display:grid;place-content:center;gap:5px;cursor:pointer;padding:0}
+.burger i{display:block;width:20px;height:2.5px;border-radius:2px;background:#fff}
+.top .brand{margin-right:auto;margin-left:12px}
+@media(max-width:600px){.top .brand{position:absolute;left:50%;transform:translateX(-50%);margin:0}}
+.cart-top{width:44px;height:44px;border-radius:50%;background:#ee4d2d;color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(238,77,45,.8)}
+.cart-top svg{width:22px;height:22px}
+.scrim{position:fixed;inset:0;background:rgba(4,26,40,.5);z-index:60;opacity:0;transition:opacity .25s}
+.scrim.on{opacity:1}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#0b3e5c;color:#fff;z-index:61;transform:translateX(-102%);transition:transform .3s var(--ease);padding:16px;display:flex;flex-direction:column;gap:4px;box-shadow:20px 0 40px -20px rgba(0,0,0,.5);overflow-y:auto}
+.drawer.on{transform:none}
+.dr-head{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 16px}
+.dr-head b{font:800 22px/1 var(--display)}
+.dr-head button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+.drawer a{display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:14px;text-decoration:none;font:600 17px/1.2 var(--body)}
+.drawer a span{width:32px;text-align:center;font-size:18px}
+.drawer a:hover,.drawer a[aria-current="page"]{background:rgba(255,255,255,.1)}
+.drawer a[aria-current="page"]{box-shadow:inset 3px 0 0 #fbc42d}
+.drawer .dr-shop{margin-top:auto;background:#ee4d2d;justify-content:center;font-weight:700}
+.drawer .dr-shop svg{width:20px;height:20px}
+.back-home{align-self:center;margin-bottom:14px;font:700 14px/1 var(--body);text-decoration:none;color:inherit;opacity:.8}
+.back-home:hover{opacity:1;text-decoration:underline}
+.chip-price{background:#fbc42d;color:#0b3e5c}
+.chip-price b{color:#0b3e5c}
+/* 3D com aba de vídeo */
+@media(max-width:520px){.dims{top:64px}}
+.vtabs{position:absolute;top:14px;right:14px;z-index:3;display:flex;gap:4px;background:rgba(0,0,0,.25);padding:4px;border-radius:999px}
+.vtabs button{border:0;background:none;color:#e9f6f9;font:700 13px/1 var(--body);padding:9px 12px;border-radius:999px;cursor:pointer}
+.vtabs button[aria-selected="true"]{background:#fbc42d;color:#0b3e5c}
+.vview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:2}
+.mnote{font-size:12px;color:var(--ink-3);margin-top:8px}
+.mnote:empty{display:none}
+#arts button[hidden]{display:none}
+/* personalizada */
+.steps-card h3{font-weight:800;font-size:26px;letter-spacing:-.02em}
+.howto{list-style:none;counter-reset:st;margin:20px 0 0;padding:0;display:grid;gap:16px}
+.howto li{counter-increment:st;display:grid;grid-template-columns:40px 1fr;gap:4px 14px}
+.howto li::before{content:counter(st);grid-row:span 2;width:40px;height:40px;border-radius:50%;background:#0b3e5c;color:#fbc42d;display:grid;place-items:center;font:800 18px/1 var(--display)}
+.howto b{font-size:17px}.howto span{color:var(--ink-2);font-size:15px}
+.quiz-solo{max-width:720px;margin:32px auto 0}
+/* dúvidas */
+.fq-g{font:800 15px/1 var(--body);color:#fbc42d;text-transform:uppercase;letter-spacing:.06em;margin:28px 0 4px}
+.fq-g:first-child{margin-top:20px}
+.fa{padding-bottom:20px;color:var(--ink-2);max-width:62ch}
+.fa ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.fa a{color:#fbc42d}
+.more-faq{text-align:center;margin-top:24px;font-weight:700}
+.more-faq a{color:var(--ink)}
+#s-duvidas .faq-wrap{max-width:820px}
+/* fechamento com carrinho */
+.cart-cta{width:96px;height:96px;border-radius:50%;background:#ee4d2d;color:#fff;display:grid;place-items:center;box-shadow:0 16px 34px -10px rgba(238,77,45,.85),0 0 0 10px rgba(238,77,45,.15);transition:transform .15s var(--ease);animation:pulse 2.4s ease-in-out infinite}
+.cart-cta:hover{transform:scale(1.06)}
+.cart-cta svg{width:42px;height:42px}
+@keyframes pulse{0%,100%{box-shadow:0 16px 34px -10px rgba(238,77,45,.85),0 0 0 10px rgba(238,77,45,.15)}50%{box-shadow:0 16px 34px -10px rgba(238,77,45,.85),0 0 0 18px rgba(238,77,45,.06)}}
+.cart-l{font:800 24px/1 var(--display);margin-top:-4px}
+#s-faq:not(.band) .pf-y b{color:#0b3e5c!important}
+#s-faq:not(.band) .proof .pf{background:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+
+<!-- Fantasminha da Lumens -->
+<div id="ghost" role="button" tabindex="0" aria-label="Fantasminha da Lumens. Toque para uma dica.">
+  <svg viewBox="8 6 84 96" aria-hidden="true">
+    <g id="gbody" fill="#fbc42d">
+      <path d="M21 44C21 24 34 13 50 13C66 13 79 24 79 44L79 61C79 65.5 76.5 68 73 68C69.5 68 67 65.5 67 62L67 58C67 55 62 55 62 58L62 70C62 74 59.5 76 57 76C54.5 76 52 74 52 70L52 63C52 60 47 60 47 63L47 82C47 86 44.5 88 41.5 88C38.5 88 36 86 36 82L36 58C36 55 31 55 31 58L31 60C31 64 28.5 66 26 66C23.5 66 21 64 21 60Z"/>
+      <rect class="drop d1" x="19" y="69.5" width="12.5" height="15" rx="6.2"/>
+      <circle class="drop d2" cx="57" cy="87" r="6.6"/>
+      <g id="geyes" stroke="none" fill="#fff">
+        <g class="lid"><circle cx="41" cy="37" r="4.6"/></g>
+        <g class="lid"><circle cx="59" cy="37" r="4.6"/></g>
+      </g>
+      <path id="gmouth" d="M44 63q6 6 12 0" fill="none" stroke="none"/>
+    </g>
+  </svg>
+</div>
+<div id="bubble" role="status" aria-live="polite"></div>
+
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="dr-head"><b>Menu</b><button type="button" id="drClose" aria-label="Fechar menu">✕</button></div>
+  <a href="#/" data-r="home"><span>🏠</span>Início</a>
+  <a href="#/colecoes" data-r="home"><span>🎨</span>Coleções</a>
+  <a href="#/porque" data-r="porque"><span>✨</span>Por que Lumens</a>
+  <a href="#/personalizada" data-r="personalizada"><span>📸</span>Personalizada com foto</a>
+  <a href="#/quiz" data-r="quiz"><span>🧩</span>Qual combina com você?</a>
+  <a href="#/duvidas" data-r="duvidas"><span>💬</span>Dúvidas</a>
+  <a class="dr-shop" data-link="loja" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/><path d="M2.5 3.5h2.4l2.3 11a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.7-7.1H6"/></svg>Loja na Shopee</a>
+</nav>
+<div class="topbar" id="topbar"><div class="wrap">
+<div class="top">
+      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+      <a class="brand" href="#/"><svg class="lg" viewBox="8 6 84 96" aria-hidden="true"><g fill="#fbc42d"><path d="M21 44C21 24 34 13 50 13C66 13 79 24 79 44L79 61C79 65.5 76.5 68 73 68C69.5 68 67 65.5 67 62L67 58C67 55 62 55 62 58L62 70C62 74 59.5 76 57 76C54.5 76 52 74 52 70L52 63C52 60 47 60 47 63L47 82C47 86 44.5 88 41.5 88C38.5 88 36 86 36 82L36 58C36 55 31 55 31 58L31 60C31 64 28.5 66 26 66C23.5 66 21 64 21 60Z"/><rect x="19" y="69.5" width="12.5" height="15" rx="6.2"/><circle cx="57" cy="87" r="6.6"/></g><g fill="#fff"><circle cx="41" cy="37" r="4.6"/><circle cx="59" cy="37" r="4.6"/></g></svg>Lumens Box</a>
+      <a class="cart-top" data-link="loja" href="#" aria-label="Loja na Shopee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/><path d="M2.5 3.5h2.4l2.3 11a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.7-7.1H6"/></svg></a>
+    </div>
+</div></div>
+<!-- 1. ABERTURA -->
+<header class="hero" id="s-intro" data-page="home" data-tip="Oi! Eu sou o Lumi. Rola pra baixo que eu te mostro tudo.">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div id="ghostSpot" aria-hidden="true"></div>
+      <div>
+        <h1>Lumens <br>Box</h1>
+        <p class="tagl">Ilumine o dia de alguém <span class="tw">✨</span></p>
+        <p class="lead" id="heroLead">Luminárias de LED com o seu personagem favorito e envio para todo o Brasil. Um presente que acende todo dia.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="#catalogos">Ver as coleções <span class="tw">✨</span></a>
+          <a class="btn btn-line" href="#s-3d">Girar a luminária</a>
+        </div>
+        <div class="facts">
+          <span class="chip"><i class="stars" aria-hidden="true">★★★★★</i><b>4,9</b>&nbsp;na&nbsp;<b class="c-shopee">Shopee</b></span>
+          <span class="chip"><b class="c-r">+300</b>&nbsp;vendas</span>
+          <span class="chip"><b class="c-g">📦 24h</b>&nbsp;para envio</span>
+          <span class="chip chip-price">a partir de&nbsp;<b>R$&nbsp;<span id="precoMin">79</span></b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. 3D -->
+<section class="band" id="s-3d" data-page="home" data-tip="Arrasta a luminária pro lado pra ver ela girar!">
+  <div class="wrap">
+    <div class="rv pre">
+      <p class="kicker">Veja de todos os lados</p>
+      <h2 class="title">Gira ela. <span class="mark">É assim que chega.</span></h2>
+      <p class="lead">Arraste com o dedo ou o mouse. Troque a arte, o modo de luz e a intensidade, como você faz na sua. A arte troca na vida real também.</p>
+    </div>
+    <div class="stage">
+      <div class="viewer">
+        <div class="vtabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="3d">Girar em 3D</button><button type="button" role="tab" aria-selected="false" data-v="vid">Ver em vídeo</button></div>
+        <video id="vid3" class="vview" src="video/demo.mp4" poster="video/demo-poster.jpg" muted loop playsinline preload="none" hidden></video>
+        <canvas id="lamp3d" aria-label="Luminária em 3D. Arraste para girar."></canvas>
+        <span class="dims" id="dims">9 × 20 × 4 cm</span>
+        <span class="hint" id="hint">↔ Arraste para girar</span>
+        <div class="three-fallback" id="fallback" hidden>O 3D não abriu neste aparelho. Veja as fotos e o vídeo logo abaixo.</div>
+      </div>
+      <div class="ctrls">
+        <div class="ctrl"><span class="lb">Modelo</span><div class="seg" id="models"></div><p class="mnote" id="mnote"></p></div>
+        <div class="ctrl"><span class="lb">Arte</span><div class="arts" id="arts"></div></div>
+        <div class="ctrl"><span class="lb">Modo de luz</span>
+          <div class="seg" id="modes">
+            <button type="button" data-k="6500" aria-pressed="false"><i style="background:#cfe0ff"></i>Branco frio</button>
+            <button type="button" data-k="4000" aria-pressed="true"><i style="background:#fff1d6"></i>Natural</button>
+            <button type="button" data-k="3000" aria-pressed="false"><i style="background:#ffc77a"></i>Quente</button>
+          </div>
+        </div>
+        <div class="ctrl"><label for="power">Intensidade</label><input type="range" id="power" min="10" max="100" value="100"></div>
+        <!-- Moldura branca: liberar quando confirmarem que é vendida
+        <div class="ctrl"><span class="lb">Moldura</span>
+          <div class="seg" id="frames">
+            <button type="button" data-c="#121214" aria-pressed="true"><i style="background:#121214;border:1px solid #555"></i>Preta</button>
+            <button type="button" data-c="#f2f0ea" aria-pressed="false"><i style="background:#f2f0ea"></i>Branca</button>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 4. COLEÇÕES -->
+<section id="catalogos" data-page="home" data-tip="Toca num leque pra ver todas as artes daquela coleção.">
+  <div class="wrap">
+    <div class="rv pre">
+      <p class="kicker">As mais pedidas</p>
+      <h2 class="title">Escolha a <span class="mark">sua coleção.</span></h2>
+      <p class="lead">Cada coleção tem várias artes. Toque e veja todas na nossa loja da Shopee.</p>
+    </div>
+    <div class="fans" id="fans"></div>
+  </div>
+</section>
+
+<!-- NOVIDADE -->
+<section class="band" id="s-novo" data-page="home" data-tip="Agora dá pra trocar a arte quando quiser!">
+  <div class="wrap">
+    <div class="rv pre">
+      <p class="kicker">Novidade</p>
+      <h2 class="title">Ganhou uma? <span class="mark">É só o começo.</span></h2>
+      <p class="lead">A arte troca quando você quiser e tem um universo inteiro de personagens esperando.</p>
+    </div>
+    <div class="feats">
+      <article class="feat wide hl rv pre">
+        <div class="swapviz" aria-hidden="true">
+          <div class="acr v a1"><img src="img/art-zelda.jpg" alt=""></div>
+          <div class="acr h a2"><img src="img/art-gojo.jpg" alt=""></div>
+          <div class="acr v a3"><img src="img/art-luffy.jpg" alt=""></div>
+          <div class="acr h a4"><img src="img/art-gta-h2.jpg" alt=""></div>
+          <span class="swap-tag">Troca de arte</span>
+        </div>
+        <div class="tx">
+          <span class="newtag">Novidade</span>
+          <h3>Uma luminária, várias artes</h3>
+          <p>O frame novo deixa você trocar o acrílico quando quiser. Combine com o setup, com o humor do dia ou com o lançamento do momento.</p>
+          <ul class="ticks">
+            <li>Leve acrílicos extras no mesmo pedido</li>
+            <li>Ganhou de presente? Compre só a arte nova e troque em casa</li>
+            <li>Mais de 10 coleções para montar a sua troca</li>
+          </ul>
+          <a class="btn btn-gold" data-link="acrilicos" href="#catalogos">Ver as artes <span class="tw">✨</span></a>
+        </div>
+      </article>
+      <article class="feat wide hl rv pre">
+        <img class="acr-strip" src="img/nov-acrilicos.jpg" alt="Três acrílicos avulsos: GTA 6, One Piece e Jujutsu Kaisen" loading="lazy" width="1200" height="800">
+        <div class="tx">
+          <span class="newtag">Novidade</span>
+          <h3>Acrílico avulso</h3>
+          <p>Já tem a luminária com o frame novo? Compre só a arte e encaixe em casa, sem ferramenta.</p>
+          <ul class="ticks">
+            <li>As mesmas artes das coleções</li>
+            <li>Versão vertical e horizontal</li>
+          </ul>
+          <a class="btn btn-gold" data-link="acrilicos" href="#catalogos">Ver as artes <span class="tw">✨</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. POR QUE LUMENS -->
+<section class="band" id="s-why" data-page="porque" data-tip="Cada detalhe foi pensado pra virar presente.">
+  <div class="wrap">
+    <div class="rv pre">
+      <a class="back-home" href="#/">← Voltar ao início</a>
+      <p class="kicker">Detalhes que fazem diferença</p>
+      <h2 class="title">Por que <span class="gold">Lumens</span>? <span class="tw">✨</span></h2>
+    </div>
+    <div class="feats">
+      <article class="feat wide rv pre">
+        <img class="why-img" src="img/why-modos.jpg" alt="Luminária One Piece mostrada nos 3 modos de luz: frio, natural e quente" loading="lazy" width="1000" height="625">
+        <div class="tx">
+          <h3>3 modos de iluminação</h3>
+          <p>O botão é o fantasminha da Lumens colado na luminária. Toque nele para trocar o modo de luz e segure para ajustar a intensidade de 10% a 100%.</p>
+          <ul class="modes">
+            <li><i style="background:#dfe9ff"></i><div><b>Branco frio</b><span>Cores mais vivas, ótimo para foto e setup.</span></div></li>
+            <li><i style="background:#fff1d6"></i><div><b>Natural</b><span>Luz equilibrada para o dia a dia.</span></div></li>
+            <li><i style="background:#ffc77a"></i><div><b>Quente</b><span>Clima aconchegante, ideal para a noite.</span></div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="feat rv pre">
+        <img class="why-img" src="img/why-medidas.jpg" alt="Luminária vertical com as medidas 20 × 9 × 4 cm" loading="lazy" width="1000" height="625">
+        <div class="tx"><h3>20 × 9 × 4 cm</h3><p>Do tamanho certo para a mesa, a estante ou entre as telas do setup. Tem na versão vertical e na horizontal.</p></div>
+      </article>
+      <article class="feat rv pre">
+        <img class="why-img" src="img/why-usb.jpg" alt="Luminária Dragon Ball acesa, ligada no USB de um notebook" loading="lazy" width="1000" height="625">
+        <div class="tx"><h3>Liga em qualquer USB</h3><p>No cabo USB, em carregador de celular, notebook, PC ou power bank.</p></div>
+      </article>
+      <article class="feat rv pre">
+        <img class="why-img" src="img/why-impressao.jpg" alt="Detalhe de perto da impressão colorida no acrílico" loading="lazy" width="1000" height="625">
+        <div class="tx"><h3>Impressão que não desbota</h3><p>Arte colorida impressa direto no acrílico, com frame feito em impressão 3D.</p></div>
+      </article>
+      <article class="feat rv pre">
+        <img class="why-img" src="img/why-caixa3.jpg" alt="Caixa Lumens, luminária, fonte USB e cabo" loading="lazy" width="1000" height="625">
+        <div class="tx"><h3>O que vem na caixa</h3><p>A luminária, a fonte USB e o cabo. É tirar da caixa, ligar e acender.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. VÍDEO -->
+<section class="room" id="s-video" data-page="porque" data-tip="Tá vendo o fantasminha colado na luminária? Toca nele pra trocar a luz!">
+  <div class="wrap"><div class="vid">
+    <div class="phone rv pre"><video id="vid" src="video/demo.mp4" poster="video/demo-poster.jpg" muted loop playsinline preload="metadata"></video></div>
+    <div class="rv pre">
+      <p class="kicker">Na vida real</p>
+      <h2 class="title">Acende. <span class="mark">E muda o clima.</span></h2>
+      <p class="lead">Impressão colorida direto no acrílico, frame impresso em 3D e LED com 3 modos de luz. Cabe na mesa, na estante ou no setup.</p>
+      <div class="specs">
+        <div class="sp"><b>3 modos de luz</b><span class="mpills"><i class="mf">Frio</i><i class="mn">Natural</i><i class="mq">Quente</i></span></div>
+        <div class="sp"><b>10 a 100%</b><span class="ibar" aria-hidden="true"></span><small>Segure o fantasminha para ajustar</small></div>
+        <div class="sp sp-dim"><b>Tamanho de mesa</b>
+          <div class="dim3"><span class="d1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg></i><em>9 cm</em>largura</span><span class="d2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M9 7l3-3 3 3M9 17l3 3 3-3"/></svg></i><em>20 cm</em>altura</span><span class="d3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></i><em>4 cm</em>profundidade</span></div>
+          <small>Na versão horizontal, ela fica com 20 cm de largura e 9 cm de altura.</small></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- 6. PERSONALIZADA + QUIZ -->
+
+<section id="s-pers" data-page="personalizada" data-tip="Manda a foto pelo chat que a gente monta a arte!">
+  <div class="wrap">
+    <div class="rv pre">
+      <a class="back-home" href="#/">← Voltar ao início</a>
+      <p class="kicker">Do seu jeito</p>
+      <h2 class="title">Com a sua foto. <span class="mark">Do seu jeito.</span></h2>
+      <p class="lead">O presente mais pedido da loja: a sua foto e a sua frase, acesas.</p>
+    </div>
+    <div class="duo">
+      <div class="card pers rv pre">
+        <img class="pers-img" src="img/pers-antes-depois.jpg" alt="Foto impressa ao lado da mesma foto transformada em luminária acesa" loading="lazy" width="1200" height="800">
+        <h3>Com a sua foto</h3>
+        <p>Mande a foto e a frase pelo chat. A gente monta a arte, você aprova e só depois produzimos.</p>
+        <a class="btn btn-ink" data-link="personalizada" href="#">Quero personalizar</a>
+      </div>
+      <div class="card steps-card rv pre">
+        <h3>Como funciona</h3>
+        <ol class="howto">
+          <li><b>Compre a personalizada na Shopee</b><span>Escolha o formato: vertical, horizontal ou box de foto.</span></li>
+          <li><b>Mande a foto e a frase pelo chat</b><span>Direto no chat da loja, na Shopee.</span></li>
+          <li><b>Aprove a arte</b><span>A gente monta e te mostra antes. Só produzimos depois do seu ok.</span></li>
+          <li><b>Receba em casa</b><span>Pronta para presentear, com a fonte USB e o cabo.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s-quiz" data-page="quiz" data-tip="Responde 4 perguntinhas que eu acho a sua!">
+  <div class="wrap">
+    <div class="rv pre">
+      <a class="back-home" href="#/">← Voltar ao início</a>
+      <p class="kicker">Em 30 segundos</p>
+      <h2 class="title">Não sabe qual? <span class="mark">A gente te ajuda.</span></h2>
+    </div>
+    <div class="quiz-solo">
+      <div class="card quiz rv pre" id="quiz">
+        <div class="qtop"><h3>Qual combina com você?</h3><span class="n" id="qstep"></span></div>
+        <div class="steps" id="qsteps"><i></i><i></i><i></i><i></i></div>
+        <div id="qbox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PROVA + DÚVIDAS -->
+<section id="s-faq" data-page="home" data-tip="Qualquer dúvida, chama a gente no chat da Shopee.">
+  <div class="wrap">
+    <div class="rv pre">
+      <p class="kicker">Compra segura pela Shopee</p>
+      <h2 class="title">Quem tem, <span class="mark">recomenda.</span></h2>
+    </div>
+    <div class="proof">
+      <div class="pf pf-y"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span><b>4,9 <i class="stars" aria-hidden="true">★★★★★</i></b><span>nota na <em class="c-shopee">Shopee</em></span></div>
+      <div class="pf pf-r"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></span><b>+300</b><span>vendas na <em class="c-shopee">Shopee</em></span></div>
+      <div class="pf pf-o"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 1.6 2.9-.1.9 2.7 2.3 1.8-.9 2.8.9 2.8-2.3 1.7-.9 2.8-2.9-.1L12 21l-2.4-1.6-2.9.1-.9-2.8-2.3-1.7.9-2.8-.9-2.8 2.3-1.8.9-2.7 2.9.1z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span><b>Indicado</b><span>selo Vendedor Indicado</span></div>
+      <div class="pf pf-g"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><b>24h</b><span>envio dos modelos prontos</span></div>
+    </div>
+    <div class="revs-head"><h3>O que dizem na Shopee</h3><div class="revs-nav"><button type="button" id="revPrev" aria-label="Avaliação anterior">←</button><button type="button" id="revNext" aria-label="Próxima avaliação">→</button></div></div>
+    <div class="revs" id="revs"></div>
+    <p class="more-faq"><a href="#/duvidas">Ainda com dúvida? Veja como comprar, prazos e garantia →</a></p>
+  </div>
+  </div>
+</section>
+
+<section class="band" id="s-duvidas" data-page="duvidas" data-tip="Qualquer dúvida, chama a gente no chat da Shopee.">
+  <div class="wrap">
+    <div class="rv pre">
+      <a class="back-home" href="#/">← Voltar ao início</a>
+      <p class="kicker">Tudo explicado</p>
+      <h2 class="title">Dúvidas? <span class="mark">A gente responde.</span></h2>
+    </div>
+    <div class="faq-wrap">
+    <div class="faq">
+      <h3 class="fq-g">Compra e pagamento</h3>
+      <details open><summary>Como eu compro?</summary><div class="fa"><ol>
+        <li>Escolha a coleção aqui no site e toque nela. Você vai direto para a nossa loja oficial na Shopee.</li>
+        <li>Na Shopee, escolha a arte, o formato e se quer acrílicos extras.</li>
+        <li>Pague pelo app da Shopee, com as formas de pagamento que ela oferece, como Pix e cartão.</li>
+        <li>Acompanhe o pedido pelo app, do envio até a entrega.</li>
+      </ol></div></details>
+      <details><summary>É seguro comprar?</summary><div class="fa"><p>Sim. O pagamento fica com a Shopee e só chega pra gente depois que você recebe. Se o pedido chegar com problema, você abre a solicitação pelo próprio app. A loja tem nota 4,9 e o selo Vendedor Indicado.</p></div></details>
+      <h3 class="fq-g">Prazo e entrega</h3>
+      <details><summary>Em quanto tempo sai?</summary><div class="fa"><p>Os modelos prontos são enviados em até 24 horas. Na personalizada, a produção começa assim que você aprova a arte pelo chat.</p></div></details>
+      <details><summary>Em quanto tempo chega?</summary><div class="fa"><p>Depende do seu CEP. A Shopee mostra o prazo exato antes de você pagar, e você acompanha a entrega pelo app.</p></div></details>
+      <details><summary>Vai pronta para presente?</summary><div class="fa"><p>Vai. Ela chega na caixa, com a luminária, a fonte USB e o cabo. É tirar, ligar e entregar.</p></div></details>
+      <h3 class="fq-g">A luminária</h3>
+      <details><summary>Como liga? Precisa de tomada?</summary><div class="fa"><p>Não precisa de tomada. Ela liga no USB: carregador de celular, notebook, PC ou power bank. A fonte e o cabo vão junto.</p></div></details>
+      
+      <details><summary>Como troco o modo de luz?</summary><div class="fa"><p>O botão é o fantasminha colado na luminária. Toque nele para trocar entre frio, natural e quente, e segure para ajustar a intensidade de 10% a 100%.</p></div></details>
+      <details><summary>Dá pra trocar a arte?</summary><div class="fa"><p>Dá. O frame novo deixa trocar o acrílico quando quiser. Você pode levar acrílicos extras no mesmo pedido ou comprar só a arte depois.</p></div></details>
+      <h3 class="fq-g">Personalizada</h3>
+      <details><summary>Como funciona a personalizada?</summary><div class="fa"><p>Você compra a personalizada na Shopee e manda a foto e a frase pelo chat da loja. A gente monta a arte, você aprova e só então produzimos. <a href="#/personalizada">Ver o passo a passo</a>.</p></div></details>
+      <details><summary>Não achei o meu personagem. E agora?</summary><div class="fa"><p>Chama a gente no chat da Shopee e diga qual personagem você quer. A gente cria a arte.</p></div></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="s-final" data-page="home porque personalizada quiz duvidas" data-tip="É só tocar no botão laranja que eu te levo pra loja!">
+  <div class="wrap">
+    <div class="closing-in rv pre">
+      <h2 class="title">Achou a sua? <span class="mark">Acende hoje.</span></h2>
+      <a class="cart-cta" data-link="loja" href="#" aria-label="Peça já a sua na Shopee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/><path d="M2.5 3.5h2.4l2.3 11a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.7-7.1H6"/></svg></a>
+      <p class="cart-l">Peça já a sua</p>
+      <p class="assure">Pagamento e entrega protegidos pela Shopee. Modelos prontos saem em até 24h.</p>
+      <div id="ghostEnd" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#s-intro"><svg class="lg" viewBox="8 6 84 96" aria-hidden="true"><g fill="#fbc42d"><path d="M21 44C21 24 34 13 50 13C66 13 79 24 79 44L79 61C79 65.5 76.5 68 73 68C69.5 68 67 65.5 67 62L67 58C67 55 62 55 62 58L62 70C62 74 59.5 76 57 76C54.5 76 52 74 52 70L52 63C52 60 47 60 47 63L47 82C47 86 44.5 88 41.5 88C38.5 88 36 86 36 82L36 58C36 55 31 55 31 58L31 60C31 64 28.5 66 26 66C23.5 66 21 64 21 60Z"/><rect x="19" y="69.5" width="12.5" height="15" rx="6.2"/><circle cx="57" cy="87" r="6.6"/></g><g fill="#fff"><circle cx="41" cy="37" r="4.6"/><circle cx="59" cy="37" r="4.6"/></g></svg>Lumens Box</a>
+    <p>Luminárias de LED com envio para todo o Brasil. Compra, pagamento e entrega pela Shopee.</p>
+    <div class="soc">
+      <a data-link="loja" href="#">Loja na Shopee</a>
+      <a data-link="instagram" href="#">Instagram</a>
+      <a data-link="tiktok" href="#">TikTok</a>
+    </div>
+    <p style="font-size:12px">Personagens e marcas citados pertencem aos seus donos. As artes são criações inspiradas em cada universo.</p>
+  </div>
+</footer>
+
+
+<script src="js/three.min.js"></script>
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — o que muda com frequência fica aqui.
+   ===================================================================== */
+var LOJA_ID = "1343574773";
+function anuncio(id){ return "https://shopee.com.br/product/" + LOJA_ID + "/" + id; }
+function busca(p){ return "https://shopee.com.br/shop/" + LOJA_ID + "/search?keyword=" + encodeURIComponent(p); }
+
+var LINKS = {
+  loja: "https://shopee.com.br/lumensbox",
+  personalizada: anuncio("22694672692"),
+  instagram: "https://www.instagram.com/lumens.box/",
+  tiktok: "https://www.tiktok.com/@lumens.box",
+  acrilicos: ""   // link do anúncio só de acrílicos (troca de arte); vazio = leva para as coleções
+};
+
+/* Captura de e-mail do quiz. Deixe vazio até o Google Forms existir.
+   Formato: {url:"https://docs.google.com/forms/d/e/ID/formResponse", email:"entry.111", resultado:"entry.222", origem:"entry.333"} */
+var LEAD_FORM = null;
+
+var BANNERS = [
+  {img:"img/b-vice.jpg",    t:"Vice City no seu setup",   s:"GTA 6 na versão horizontal."},
+  {img:"img/b-gojo.jpg",    t:"Seu momento. Do seu jeito.", s:"Porque o seu espaço conta quem você é."},
+  {img:"img/b-momento.jpg", t:"O presente que fica aceso", s:"Zelda, anime, games ou a sua foto."}
+];
+
+/* Modelos do 3D (cm). A box de foto ainda está com medida provisória: confirme e troque aqui. */
+var MODELOS = [
+  {k:"v", nome:"Vertical",   w:9,  h:20, d:4},
+  {k:"h", nome:"Horizontal", w:20, h:9,  d:4},
+  {k:"f", nome:"Box de foto", w:14, h:21, d:4, provisorio:true}
+  // {k:"s", nome:"Simples", ...}  // luminária simples: entra quando tiver as fotos e medidas
+];
+var PRECO_A_PARTIR = "79"; // confirmar com os preços da Shopee
+
+var ARTES_3D = [
+  {nome:"GTA 6",        img:"img/art3d-gta-h2.jpg", thumb:"img/th-gta-h2.jpg", formato:"h"},
+  {nome:"Jujutsu",      img:"img/art3d-gojo.jpg",  thumb:"img/th-gojo.jpg",  formato:"h"},
+  {nome:"Pokémon",      img:"img/art3d-pokemon.jpg",thumb:"img/th-pokemon.jpg",formato:"v"},
+  {nome:"GTA 6",        img:"img/art3d-gta-v2.jpg", thumb:"img/th-gta-v2.jpg", formato:"v"},
+  {nome:"Naruto",       img:"img/art3d-naruto.jpg",thumb:"img/th-naruto.jpg",formato:"v"},
+  {nome:"Itachi",       img:"img/art3d-itachi.jpg",thumb:"img/th-itachi.jpg",formato:"v"},
+  {nome:"Com sua foto", img:"img/art-foto.jpg", thumb:"img/f-foto-box.jpg", formato:"f"}
+];
+
+/* Catálogos em leque: 3 fotos por coleção (a do meio fica na frente). Sem foto = carta com o nome. */
+var CATALOGOS = [
+  {nome:"Pokémon",       fotos:["img/col-pokemon-1.jpg"],                                              link:anuncio("58220199752"), selo:"Mais vendido"},
+  {nome:"Dragon Ball",   fotos:["img/col-dbz-1.jpg"],                                              link:anuncio("58218045249")},
+  {nome:"GTA 6",         fotos:["img/col-gta-1.jpg","img/f-gta1.jpg","img/f-gta2.jpg","img/f-gta3.jpg"], link:anuncio("58272521812"), selo:"Em alta"},
+  {nome:"Naruto",        fotos:["img/col-naruto-1.jpg","img/f-nar3.jpg","img/f-nar1.jpg","img/f-nar2.jpg"], link:anuncio("58207292232")},
+  {nome:"Jujutsu Kaisen",fotos:["img/col-jjk-1.jpg","img/f-jjk2.jpg","img/f-jjk3.jpg","img/f-jjk1.jpg"], link:anuncio("58258178308")},
+  {nome:"Zelda",         fotos:["img/col-zelda-1.jpg","img/f-zel3.jpg","img/f-zel1.jpg","img/f-zel2.jpg"], link:busca("zelda"), selo:"Novo"},
+  {nome:"One Piece",     fotos:["img/col-onepiece-1.jpg","img/f-zoro.jpg"],                              link:anuncio("58222750341")},
+  {nome:"Demon Slayer",  fotos:["img/col-demon-1.jpg"],                                              link:busca("demon slayer")},
+  {nome:"Bleach",        fotos:["img/col-bleach-1.jpg","img/f-ichigo.jpg"],                            link:anuncio("58212029982")},
+  {nome:"Berserk",       fotos:["img/col-berserk-1.jpg"],                                              link:anuncio("58272775632")},
+  {nome:"K-pop",         fotos:["img/col-kpop-1.jpg","img/f-kpop.jpg"],                              link:anuncio("22899156314")},
+  {nome:"Com sua foto",  fotos:["img/col-foto-1.jpg"],                     link:anuncio("22694672692")}
+];
+
+var PORQUE = [
+  {img:"img/p-modos.jpg",     t:"3 modos de luz"},
+  {img:"img/p-medidas.jpg",   t:"Tamanho de mesa"},
+  {img:"img/p-usb.jpg",       t:"Liga em qualquer USB"},
+  {img:"img/p-impressao.jpg", t:"Impressão que não desbota"},
+  {img:"img/p-presente.jpg",  t:"Presente pronto"}
+];
+
+/* Quiz: cada resposta soma pontos para coleções. A coleção com mais pontos é a sugestão. */
+/* Avaliações reais da Shopee: copie o texto exato, o nome como aparece lá e a coleção.
+   Enquanto estiver vazio, a página mostra cartões marcados "falta colar". Nunca invente avaliação. */
+var AVALIACOES = [
+  /* Transcritas dos prints da Shopee escolhidos pelo Tiago (28/11/2026). Texto exato; nome mascarado. */
+  {nome:"l***y", fotos:["img/rev/r1-1.jpg","img/rev/r1-2.jpg","img/rev/r1-3.jpg","img/rev/r1-4.jpg"], data:"13/11/2026", produto:"Pokémon", estrelas:5, texto:"Muito lindo e delicado! Recebi no dia seguinte por morar na mesma cidade! Rs A luz pode ser ajustada e, pro que eu vou usar, que é só pra não ficar no escuro total kk, é muito lindo e útil! Tô apaixonada. Comprei um pro quarto e um pro escritório. :) Veio com tudo certinho, com cabo e o carregador da tomada! Já estou planejando pedir outros modelos pra presentear no natal. Kkk"},
+  {nome:"j***s", fotos:["img/rev/r2-1.jpg","img/rev/r2-2.jpg"], data:"24/10/2026", produto:"Pokémon", estrelas:5, texto:"Gente e a coisa mais linda, meu irmão amou, o Led e maravilhoso, meu irmão ficou encantado, comprem sem medo"},
+  {nome:"l***8", data:"05/06/2026", produto:"Com sua foto", estrelas:5, texto:"Eu fiquei completamente apaixonada na minha luminária. Expliquei direitinho pra vendedora como eu queria homenagear meu pai e saiu muito além do esperado."},
+  {nome:"f***e", fotos:["img/rev/r4-1.jpg"], data:"14/09/2026", produto:"One Piece", estrelas:5, texto:"Eu adorei. Ele tem três tipos de luz e, de acordo com o que vc segura, vc consegue regular a intensidade. O vendedor também foi super solícito e responde rápido. Muito satisfeita com a compra"},
+  {nome:"b***s", fotos:["img/rev/r5-2.jpg"], data:"14/07/2026", produto:"Com sua foto", estrelas:5, texto:"Produto excelente! Entrega super rápida, vendedor mega atencioso, tirou todas as minhas dúvidas durante o processo de compra. Vou dar de presente para a minha avó, achei lindo🥰 Gostei que já veio com a fonte de energia"},
+  {nome:"a***0", fotos:["img/rev/r6-1.jpg","img/rev/r6-2.jpg"], data:"24/10/2026", produto:"Pokémon", estrelas:5, texto:"E simplesmente perfeito vou pedir pra fazer mais um porque e extremamente lindo, os detalhes são muito bem feitos e vem muito bem embalado o vendedor também esclarece todas as dúvidas tudo excelente recomendo de coração"},
+  {nome:"j***i", fotos:["img/rev/r7-1.jpg","img/rev/r7-2.jpg","img/rev/r7-3.jpg"], data:"15/05/2026", produto:"Naruto", estrelas:5, texto:"ESTOU ENCANTADA COM ESSA LUMINÁRIA. INCRÍVEL. O SISTEMA TOUCH FUNCIONA BEM E TEM 3 TONS DE CORES. NÃO CONHECIA ESSE TIPO DE LUMINÁRIA E FIQUEI ENCANTADA. GANHEI BRINDE AINDA. O VENDEDOR E BEM ATENCIOSO E SE DISPÔS A SANAR TODAS AS MINHAS DUVIDAS, IREI COMPRAR DE NOVO COM TODA CERTEZA. PARABÉNS"},
+  {nome:"r***2", data:"06/07/2026", produto:"Com sua foto", estrelas:5, texto:"Amei a luminária, ótima qualidade, chegou muito rápido, o atendimento do vendedor excelente, muito gentil e cuidadoso. Não inclui foto pois será um presente. Podem comprar sem medo. Parabéns."}
+];
+
+var QUIZ = [
+  {q:"Pra quem é a luminária?", o:[
+    {i:"🙋", t:"Pra mim", p:{}},
+    {i:"💛", t:"Pro meu amor", p:{"Com sua foto":3}},
+    {i:"🎁", t:"Pra um amigo ou amiga", p:{"GTA 6":1,"Naruto":1}},
+    {i:"🧒", t:"Pro meu filho ou filha", p:{"Pokémon":2,"Dragon Ball":1}}]},
+  {q:"O que essa pessoa mais curte?", o:[
+    {i:"⚔️", t:"Anime", p:{"Naruto":2,"Jujutsu Kaisen":2,"Dragon Ball":2,"One Piece":2,"Demon Slayer":1}},
+    {i:"🎮", t:"Games", p:{"GTA 6":3,"Zelda":2,"Pokémon":2}},
+    {i:"🎤", t:"K-pop e música", p:{"K-pop":4}},
+    {i:"📸", t:"Fotos e momentos", p:{"Com sua foto":4}}]},
+  {q:"Qual é a vibe?", o:[
+    {i:"🔥", t:"Ação e batalha", p:{"Dragon Ball":2,"Jujutsu Kaisen":2,"Demon Slayer":2,"Naruto":1}},
+    {i:"🌴", t:"Estilo e neon", p:{"GTA 6":3,"K-pop":1}},
+    {i:"✨", t:"Fofo e colorido", p:{"Pokémon":3,"Zelda":1}},
+    {i:"🌙", t:"Sombrio e intenso", p:{"Berserk":3,"Jujutsu Kaisen":1,"Bleach":1}}]},
+  {q:"Onde ela vai ficar?", o:[
+    {i:"🖥️", t:"No setup gamer", p:{"GTA 6":1,"Zelda":1}},
+    {i:"🛏️", t:"No quarto", p:{"Naruto":1,"Pokémon":1}},
+    {i:"📚", t:"Na estante", p:{"One Piece":1,"Dragon Ball":1}},
+    {i:"💼", t:"No trabalho", p:{"Com sua foto":1}}]}
+];
+/* ===================================================================== */
+
+document.documentElement.classList.add("js");
+var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var q = new URLSearchParams(location.search);
+var SRC = (q.get("src") || q.get("utm_source") || "site").replace(/[^a-z0-9_-]/gi,"").slice(0,30);
+
+function tagUrl(url, camp){
+  try{ var u=new URL(url); if(/shopee\.com\.br$/.test(u.hostname)){ u.searchParams.set("utm_source",SRC); u.searchParams.set("utm_medium","landing"); u.searchParams.set("utm_campaign",camp); } return u.toString(); }catch(e){ return url; }
+}
+function wire(a,url,camp){ a.href=tagUrl(url,camp); a.target="_blank"; a.rel="noopener"; }
+function slug(s){ return s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+/* Texto de quem vem do panfleto */
+if (SRC.indexOf("panfleto")===0){
+  document.getElementById("heroLead").textContent = "Ganhou uma Lumens? Ela é só a primeira. Gire, escolha a próxima e descubra qual combina com você.";
+  document.getElementById("s-intro").dataset.tip = "Que bom que você chegou! Bora achar a sua próxima?";
+}
+
+/* Catálogos em leque */
+var GHOST_D='M21 44C21 24 34 13 50 13C66 13 79 24 79 44L79 61C79 65.5 76.5 68 73 68C69.5 68 67 65.5 67 62L67 58C67 55 62 55 62 58L62 70C62 74 59.5 76 57 76C54.5 76 52 74 52 70L52 63C52 60 47 60 47 63L47 82C47 86 44.5 88 41.5 88C38.5 88 36 86 36 82L36 58C36 55 31 55 31 58L31 60C31 64 28.5 66 26 66C23.5 66 21 64 21 60Z';
+function makeDeck(c, selo){
+  var d=el("div","deck");
+  var fotos=c.fotos.slice(0,3);
+  for(var i=0;i<3;i++){
+    var src=fotos.length? fotos[(i===2?0:i+1) % fotos.length] : null;
+    var card=el("div","c"+(src?"":" ph")+(!src&&c.masc?" masc":"")+(i===2?" front":""));
+    if(src){ var im=el("img"); im.src=src; im.alt=i===2?("Luminária "+c.nome):""; im.loading="lazy"; card.appendChild(im); }
+    else if(i===2){ card.innerHTML='<span>'+c.nome+'</span><small>fotos em breve</small>'; }
+    d.appendChild(card);
+  }
+  if(selo && c.selo) d.appendChild(el("span","badge",c.selo));
+  return d;
+}
+var fans=document.getElementById("fans");
+CATALOGOS.forEach(function(c){
+  var a=el("a","fan"); wire(a,c.link,"catalogo-"+slug(c.nome));
+  a.appendChild(makeDeck(c,true)); a.appendChild(el("h3","",c.nome)); a.appendChild(el("span","go","Ver a coleção →"));
+  fans.appendChild(a);
+});
+
+/* Links fixos */
+[].forEach.call(document.querySelectorAll("[data-link]"),function(a){ var k=a.getAttribute("data-link"); if(LINKS[k]) wire(a,LINKS[k],k); });
+
+/* Revelar ao rolar + abrir leques no celular + vídeo só quando visível */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove("pre"); io.unobserve(e.target);} }); },{rootMargin:"0px 0px -8% 0px"});
+  [].forEach.call(document.querySelectorAll(".rv.pre"),function(n){ io.observe(n); });
+  var fo=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("open", e.isIntersecting); }); },{rootMargin:"-38% 0px -38% 0px"});
+  if(matchMedia("(hover: none)").matches) [].forEach.call(document.querySelectorAll(".fan"),function(n){ fo.observe(n); });
+  var vid=document.getElementById("vid");
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p=vid.play(); if(p&&p.catch) p.catch(function(){}); } else vid.pause(); }); },{threshold:.35}).observe(vid);
+} else { [].forEach.call(document.querySelectorAll(".rv.pre"),function(n){ n.classList.remove("pre"); }); }
+setTimeout(function(){ [].forEach.call(document.querySelectorAll(".rv.pre"),function(n){ var r=n.getBoundingClientRect(); if(r.top<innerHeight) n.classList.remove("pre"); }); },60);
+
+/* Barra fixa aparece depois da abertura */
+var intro=document.getElementById("s-intro");
+
+/* ---------------- Fantasminha ---------------- */
+(function(){
+  var g=document.getElementById("ghost"), bub=document.getElementById("bubble"), eyes=document.getElementById("geyes"), mouth=document.getElementById("gmouth");
+  var secs=[].slice.call(document.querySelectorAll("[data-tip]"));
+  var X=0,Y=0,tx=0,ty=0,vx=0,vy=0,scale=.8,tscale=.8,mx=-1,my=-1,hop=0,lastSec=null,bubT=0;
+  var GW=220, GH=251, spot=document.getElementById("ghostSpot"), endSpot=document.getElementById("ghostEnd");
+  // Coisas que o fantasminha não pode cobrir
+  var AVOID_HI=".viewer,.phone,.btn,.title,.closing .assure";
+  var AVOID_LO=".title,.kicker,.lead,.q,.fan h3,.feat h3,.pers h3,.quiz h3,summary,.specs";
+  function overlap(cx,cy,s,rs){ var a=0, l=cx-s/2, r=cx+s/2, t=cy-s*.55, b=cy+s*.55;
+    rs.forEach(function(q){ var w=Math.min(r,q.right)-Math.max(l,q.left), h=Math.min(b,q.bottom)-Math.max(t,q.top); if(w>0&&h>0) a+=w*h; }); return a; }
+  function overlapRect(l,t,w,h,rs){ var a=0; rs.forEach(function(q){ var x=Math.min(l+w,q.right)-Math.max(l,q.left), y=Math.min(t+h,q.bottom)-Math.max(t,q.top); if(x>0&&y>0) a+=x*y; }); return a; }
+  function target(){
+    var vw=innerWidth, vh=innerHeight, sy=scrollY, ih=intro.offsetHeight;
+    if(sy < ih*0.5){
+      // Abertura: grande, no espaço reservado ao lado (ou acima) do nome
+      var r=spot.getBoundingClientRect();
+      tscale = vw<600 ? .72 : 1;
+      tx = r.left + r.width/2 - GW/2 + Math.sin(performance.now()/1400)*Math.min(90, vw*.18);
+      ty = r.bottom - GH/2 - GH*tscale*0.5;
+      return;
+    }
+    // Fim: quando o fechamento aparece inteiro, ele para no espaço reservado abaixo do botão
+    var er=endSpot.getBoundingClientRect();
+    if(er.bottom < vh+20 && er.top > 0){
+      tscale = vw<600 ? .5 : .56;
+      tx = er.left + er.width/2 - GW/2 + Math.sin(performance.now()/1400)*Math.min(40, vw*.08);
+      ty = er.bottom - GH/2 - GH*tscale*0.5 - 4;
+      return;
+    }
+    // Rolando: passeia de um lado para o outro acompanhando a rolagem (como na primeira versão),
+    // sempre inteiro na tela; se for cobrir o 3D ou o vídeo, vai para o lado oposto.
+    tscale = vw<600 ? .26 : .32;
+    var sz=GW*tscale, hv=sz*.42+14;
+    var doc=document.documentElement.scrollHeight - vh;
+    var p = Math.min(1, Math.max(0, (sy-ih*0.5)/(doc-ih*0.5)));
+    var side = Math.sin(p*Math.PI*5);
+    var x = vw/2 + side*(vw/2 - hv), y = vh*0.56 + Math.cos(p*Math.PI*7)*vh*0.07;
+    var hi=[].map.call(document.querySelectorAll(AVOID_HI),function(e){ return e.getBoundingClientRect(); }).filter(function(q){ return q.bottom>0 && q.top<vh && q.width>0; });
+    if(overlap(x,y,sz,hi)>0){
+      var cands=[[vw-x,y],[hv,y],[vw-hv,y]];
+      hi.forEach(function(q){ cands.push([x,q.top-sz*.6-6],[x,q.bottom+sz*.6+6],[hv,q.top-sz*.6-6],[vw-hv,q.bottom+sz*.6+6]); });
+      var bv=overlap(x,y,sz,hi), lim=function(c){ return c[1]>sz*.6+10 && c[1]<vh-sz*.6-90; };
+      cands.forEach(function(c){ if(!lim(c)) return; var v=overlap(c[0],c[1],sz,hi); if(v<bv){ bv=v; x=c[0]; y=c[1]; } });
+    }
+    tx = x-GW/2; ty = y-GH/2;
+  }
+  function say(text,ms){
+    bub.textContent=text; bub.classList.add("on"); bubT=performance.now()+(ms||3000);
+  }
+  function placeBubble(){
+    var sz=GW*scale, gx=X+GW/2, gy=Y+GH/2, bw=bub.offsetWidth, bh=bub.offsetHeight, W=innerWidth, H=innerHeight;
+    var hw=sz*.36, left = gx + hw + 6, top = gy - sz*0.5;
+    if(left+bw > W-10) left = gx - hw - bw - 6;
+    if(left < 10){
+      left=Math.max(10,Math.min(W-bw-10, gx-bw/2));
+      var vt = gy - GH*scale*0.42;
+      top = vt - bh - 6;
+      if(top < 10) top = gy + GH*scale*0.5 + 6;
+    }
+    top=Math.max(10,Math.min(H-bh-90,top));
+    bub.style.left=left+"px"; bub.style.top=top+"px";
+  }
+  addEventListener("pointermove",function(e){ mx=e.clientX; my=e.clientY; },{passive:true});
+  function poke(){ hop=1; var s=lastSec||secs[0]; say(s.dataset.tip); mouth.setAttribute("d","M43 62q7 9 14 0"); setTimeout(function(){mouth.setAttribute("d","M44 63q6 6 12 0");},900); }
+  g.addEventListener("click",poke); g.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();poke();} });
+  // Piscar
+  (function blink(){ g.classList.add("blink"); setTimeout(function(){g.classList.remove("blink");},130); setTimeout(blink, 2200+Math.random()*3200); })();
+  // Fala ao entrar numa seção nova
+  if("IntersectionObserver" in window){
+    var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && e.target!==lastSec){ lastSec=e.target; if(e.target.id!=="s-intro"||performance.now()>2500) say(e.target.dataset.tip); } }); },{rootMargin:"-45% 0px -45% 0px"});
+    secs.forEach(function(s){ so.observe(s); });
+  }
+  setTimeout(function(){ say(secs[0].dataset.tip, 4200); lastSec=secs[0]; }, 1800);
+  target(); X=tx; Y=ty;
+  function frame(t){
+    target();
+    {
+      vx += (tx-X)*0.02; vy += (ty-Y)*0.02; vx*=0.86; vy*=0.86; X+=vx; Y+=vy;
+      scale += (tscale-scale)*0.08;
+      var hwv=GW*scale*.42+12; X=Math.max(hwv-GW/2, Math.min(innerWidth-hwv-GW/2, X));
+    }
+    hop *= 0.9;
+    var bob = Math.sin(t/520)*(still?3:6) - hop*26;
+    var tilt = still?0:Math.max(-10,Math.min(10,vx*1.2));
+    var squash = 1 + Math.min(.12,Math.abs(vy)*.01);
+    g.style.transform = "translate("+X+"px,"+(Y+bob)+"px) scale("+scale+") rotate("+tilt+"deg) scaleY("+(1/squash)+") scaleX("+squash+")";
+    // olhos seguem o dedo/mouse
+    var ex=0, ey=0;
+    if(mx>=0){ var cx=X+GW/2, cy=Y+GH/2; var dx=mx-cx, dy=my-cy, d=Math.hypot(dx,dy)||1; ex=dx/d*5; ey=dy/d*4.5; }
+    else { ex=Math.sin(t/1700)*3; }
+    eyes.setAttribute("transform","translate("+ex.toFixed(2)+" "+ey.toFixed(2)+")");
+    if(bub.classList.contains("on")){ placeBubble(); if(t>bubT) bub.classList.remove("on"); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------------- Luminária 3D ---------------- */
+(function(){
+  var canvas=document.getElementById("lamp3d");
+  if(!window.THREE){ document.getElementById("fallback").hidden=false; return; }
+  var T=THREE, renderer;
+  try{ renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true}); }catch(e){ document.getElementById("fallback").hidden=false; return; }
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  if(T.SRGBColorSpace) renderer.outputColorSpace=T.SRGBColorSpace;
+  var scene=new T.Scene(), cam=new T.PerspectiveCamera(32,1,1,500);
+  cam.position.set(0,4,62); cam.lookAt(0,1,0);
+
+  scene.add(new T.AmbientLight(0xffffff,.55));
+  var key=new T.DirectionalLight(0xffffff,1.1); key.position.set(18,26,30); scene.add(key);
+  var rim=new T.DirectionalLight(0xffc06a,.7); rim.position.set(-25,10,-20); scene.add(rim);
+  var glow=new T.PointLight(0xfff1d6,2.2,70,1.6); glow.position.set(0,0,10); scene.add(glow);
+
+  // brilho no chão (textura radial)
+  function radialTex(){ var c=document.createElement("canvas"); c.width=c.height=256; var x=c.getContext("2d"); var g=x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,"rgba(255,255,255,1)"); g.addColorStop(.35,"rgba(255,255,255,.45)"); g.addColorStop(1,"rgba(255,255,255,0)"); x.fillStyle=g; x.fillRect(0,0,256,256); var t=new T.CanvasTexture(c); return t; }
+  var floorMat=new T.MeshBasicMaterial({map:radialTex(),transparent:true,color:0xfff1d6,depthWrite:false,blending:T.AdditiveBlending});
+  var floor=new T.Mesh(new T.PlaneGeometry(60,30),floorMat); floor.rotation.x=-Math.PI/2; scene.add(floor); floor.visible=false;
+  var shadow=new T.Mesh(new T.PlaneGeometry(1.6,1.8),new T.MeshBasicMaterial({map:radialTex(),color:0x05202f,transparent:true,opacity:.6,depthWrite:false})); shadow.rotation.x=-Math.PI/2; scene.add(shadow);
+
+  var lamp=new T.Group(); scene.add(lamp);
+  var frameMat=new T.MeshStandardMaterial({color:0x121214,roughness:.55,metalness:.1});
+  var artMat=new T.MeshBasicMaterial({color:0xffffff});
+  var backMat=new T.MeshStandardMaterial({color:0x0c0c0e,roughness:.8});
+  var body, art, edge, W=9,H=20,D=4, curModel="v";
+  var loader=new T.TextureLoader(), texCache={};
+  function build(fmt){
+    if(body){ lamp.remove(body); lamp.remove(art); lamp.remove(edge); }
+    var M=MODELOS.filter(function(m){ return m.k===fmt; })[0]||MODELOS[0];
+    W=M.w; H=M.h; D=M.d; var b=0.7;
+    body=new T.Group();
+    var shell=new T.Mesh(new T.BoxGeometry(W,H,D-0.02),[frameMat,frameMat,frameMat,frameMat,frameMat,new T.MeshBasicMaterial({visible:false})]); body.add(shell);
+    // moldura traseira (anel preto em volta do vão)
+    var ringS=new T.Shape(); ringS.moveTo(-W/2,-H/2); ringS.lineTo(W/2,-H/2); ringS.lineTo(W/2,H/2); ringS.lineTo(-W/2,H/2); ringS.lineTo(-W/2,-H/2);
+    var hole=new T.Path(); hole.moveTo(-W/2+b,-H/2+b); hole.lineTo(-W/2+b,H/2-b); hole.lineTo(W/2-b,H/2-b); hole.lineTo(W/2-b,-H/2+b); hole.lineTo(-W/2+b,-H/2+b); ringS.holes.push(hole);
+    var ring=new T.Mesh(new T.ShapeGeometry(ringS),new T.MeshStandardMaterial({color:0x0c0c0e,roughness:.8,side:T.DoubleSide})); ring.position.z=-D/2; body.add(ring);
+    art=new T.Mesh(new T.PlaneGeometry(W-b*2,H-b*2),artMat); art.position.z=D/2+0.02;
+    // fresta de luz na base (LED)
+    // costas: vão branco recuado (como a peça real); base toda preta
+    edge=new T.Group();
+    var gap=new T.Mesh(new T.PlaneGeometry(W-b*2,H-b*2),new T.MeshBasicMaterial({color:0xf3f1ea})); gap.position.z=-D/2+0.35; gap.rotation.y=Math.PI;
+    var wallM=new T.MeshStandardMaterial({color:0x121214,roughness:.6,side:T.DoubleSide});
+    [[W-b*2,0.35,0,(H-b*2)/2],[W-b*2,0.35,0,-(H-b*2)/2]].forEach(function(p){ var m=new T.Mesh(new T.PlaneGeometry(p[0],p[1]),wallM); m.rotation.x=Math.PI/2; m.position.set(0,p[3],-D/2+0.175); edge.add(m); });
+    [[(W-b*2)/2],[-(W-b*2)/2]].forEach(function(p){ var m=new T.Mesh(new T.PlaneGeometry(0.35,H-b*2),wallM); m.rotation.y=Math.PI/2; m.position.set(p[0],0,-D/2+0.175); edge.add(m); });
+    edge.add(gap);
+    lamp.add(body); lamp.add(art); lamp.add(edge);
+    lamp.position.y=H/2-6;
+    floor.position.y=-6.01; shadow.position.y=-6; shadow.scale.set(W+2,D+3,1);
+    floor.scale.set(W>H?1.1:.8,1,1);
+    document.getElementById("dims").textContent = W+" × "+H+" × "+D+" cm"+(M.provisorio?"*":"");
+    var fit = Math.max(W*2.35, H*3); cam.position.z = fit * (canvas.clientWidth < canvas.clientHeight*0.95 ? 1.18 : 1);
+    var cy = H>W? 1 : -1 + (H-9)*.35; cam.position.y = cy+3; cam.lookAt(0,cy,0);
+    curModel=M.k;
+    [].forEach.call(document.querySelectorAll("#models button"),function(b){ b.setAttribute("aria-pressed", b.dataset.m===M.k?"true":"false"); });
+    [].forEach.call(document.querySelectorAll("#arts button"),function(b){ b.hidden = ARTES_3D[+b.dataset.i].formato!==M.k; });
+    document.getElementById("mnote").textContent = M.provisorio? "Medida provisória: a box de foto é a mais alta da linha. Medida final em breve." : "";
+  }
+  function setArt(i){
+    var a=ARTES_3D[i];
+    build(a.formato);
+    function apply(t){ artMat.map=t; artMat.needsUpdate=true; }
+    if(texCache[a.img]) apply(texCache[a.img]);
+    else loader.load(a.img,function(t){ if(T.SRGBColorSpace) t.colorSpace=T.SRGBColorSpace; t.anisotropy=renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():8; texCache[a.img]=t; apply(t); });
+    [].forEach.call(document.querySelectorAll("#arts button"),function(b,j){ b.setAttribute("aria-pressed", j===i?"true":"false"); });
+  }
+  var TEMPS={ "6500":0xdfe8ff, "4000":0xfff1d6, "3000":0xffc98a };
+  var temp="4000", power=1;
+  function light(){
+    var c=new T.Color(TEMPS[temp]);
+    var lvl=.25+.75*power;
+    artMat.color.copy(new T.Color(0xffffff).lerp(c,.55)).multiplyScalar(lvl);
+    if(edge.material) edge.material.color.copy(c).multiplyScalar(lvl);
+    glow.color.copy(c); glow.intensity=2.4*power;
+    floorMat.color.copy(c).multiplyScalar(.55*power);
+  }
+  // UI
+  var arts=document.getElementById("arts");
+  var models=document.getElementById("models");
+  MODELOS.forEach(function(m){ var b=el("button","",m.nome); b.type="button"; b.dataset.m=m.k; b.addEventListener("click",function(){ for(var i=0;i<ARTES_3D.length;i++){ if(ARTES_3D[i].formato===m.k){ setArt(i); light(); return; } } build(m.k); light(); }); models.appendChild(b); });
+  ARTES_3D.forEach(function(a,i){ var b=el("button"); b.type="button"; b.dataset.i=i; b.setAttribute("aria-label","Arte "+a.nome); b.innerHTML='<img src="'+a.thumb+'" alt="">'; b.addEventListener("click",function(){ setArt(i); light(); }); arts.appendChild(b); });
+  [].forEach.call(document.querySelectorAll("#modes button"),function(b){ b.addEventListener("click",function(){ temp=b.dataset.k; [].forEach.call(document.querySelectorAll("#modes button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");}); light(); }); });
+  document.getElementById("power").addEventListener("input",function(e){ power=e.target.value/100; light(); });
+  [].forEach.call(document.querySelectorAll("#frames button"),function(b){ b.addEventListener("click",function(){ frameMat.color.set(b.dataset.c); [].forEach.call(document.querySelectorAll("#frames button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");}); }); });
+
+  setArt(0); light();
+
+  // arrastar para girar (horizontal gira, vertical inclina um pouco)
+  var rotY=-0.5, rotX=0.05, vY=0, dragging=false, px=0, py=0, idle=0, hint=document.getElementById("hint");
+  canvas.addEventListener("pointerdown",function(e){ dragging=true; px=e.clientX; py=e.clientY; vY=0; canvas.setPointerCapture(e.pointerId); hint.style.opacity=0; });
+  canvas.addEventListener("pointermove",function(e){ if(!dragging) return; var dx=e.clientX-px, dy=e.clientY-py; px=e.clientX; py=e.clientY; vY=dx*0.012; rotY+=vY; rotX=Math.max(-.35,Math.min(.45,rotX+dy*0.005)); idle=0; });
+  function up(){ dragging=false; }
+  canvas.addEventListener("pointerup",up); canvas.addEventListener("pointercancel",up);
+
+  function resize(){ var w=canvas.clientWidth, h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+  addEventListener("resize",resize); resize();
+
+  var visible=true;
+  if("IntersectionObserver" in window) new IntersectionObserver(function(es){ visible=es[0].isIntersecting; },{rootMargin:"100px"}).observe(canvas);
+  function loop(t){
+    requestAnimationFrame(loop);
+    if(!visible) return;
+    if(!dragging){ vY*=0.94; rotY+=vY; idle++; if(idle>90 && !still){ rotY += Math.sin(t/2600)*0.004 + 0.0025; } rotX += (0.05-rotX)*0.02; }
+    lamp.rotation.y=rotY; lamp.rotation.x=rotX;
+    renderer.render(scene,cam);
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* Avaliações em carrossel */
+(function(){
+  var box=document.getElementById("revs"); if(!box) return;
+  var list=AVALIACOES.length? AVALIACOES : [1,2,3,4,5].map(function(){ return null; });
+  list.forEach(function(a){
+    var c=el("figure","rev"+(a?"":" empty"));
+    if(a){ c.innerHTML='<i class="stars" aria-label="'+(a.estrelas||5)+' estrelas">'+"★★★★★".slice(0,a.estrelas||5)+'</i><blockquote></blockquote>'+(a.fotos&&a.fotos.length?'<div class="rfotos">'+a.fotos.map(function(u){return '<img src="'+u+'" alt="Foto enviada pelo cliente" loading="lazy" width="56" height="56">';}).join("")+'</div>':'')+'<figcaption><i class="rav" aria-hidden="true">'+a.nome.charAt(0).toUpperCase()+'</i><b></b><span></span></figcaption>';
+      c.querySelector("blockquote").textContent="“"+a.texto+"”"; c.querySelector("figcaption b").textContent=a.nome; c.querySelector("figcaption span").textContent=(a.produto?("comprou "+a.produto):"compra na Shopee")+(a.data?(" · "+a.data):""); }
+    else c.innerHTML='<i class="stars" aria-hidden="true">★★★★★</i><blockquote>Aqui entra uma avaliação 5 estrelas real da loja.</blockquote><figcaption><span class="todo">Falta colar a avaliação</span></figcaption>';
+    box.appendChild(c);
+  });
+  function go(d){ var w=box.querySelector(".rev").offsetWidth+16; box.scrollBy({left:d*w,behavior:"smooth"}); }
+  document.getElementById("revPrev").addEventListener("click",function(){ go(-1); });
+  document.getElementById("revNext").addEventListener("click",function(){ go(1); });
+})();
+
+/* Multidão de fantasminhas nas laterais da abertura (como na capa) */
+(function(){
+  var hero=document.getElementById("s-intro"), box=el("div","crowd"); box.setAttribute("aria-hidden","true");
+  var COMUNS=["base","piscando","lingua","coracao","oculos","estrela","rei","festa","base","piscando","anjo"];
+  var ESPECIAIS=["ash","goku","tanjiro","naruto","luffy","heroi"];
+  var seed=11; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
+  function build(){
+    box.innerHTML=""; seed=11;
+    var w=innerWidth, h=hero.offsetHeight; if(w<860) return;
+    var cx=82, cy=84, gh=66, band=Math.min(w*.2,300), top=84;
+    var cols=Math.max(2,Math.floor((band-cx/2)/cx)+1), rows=Math.floor((h-top-gh-6)/cy)+1;
+    var esp=ESPECIAIS.slice();
+    [0,1].forEach(function(side){
+      var g=[], cells=[];
+      for(var rI=0;rI<rows;rI++){ g[rI]=[]; for(var cI=0;cI<cols;cI++){ g[rI][cI]=""; cells.push([rI,cI]); } }
+      var mine=esp.splice(0,3);
+      if(!cells.length) return; mine.forEach(function(n,k){ var c=cells[Math.floor((k+0.5)*cells.length/mine.length)]; if(c) g[c[0]][c[1]]=n; });
+      function near(rI,cI,n){ var off=rI%2; var nb=[[rI,cI-1],[rI-1,cI],[rI-1,cI+(off?1:-1)],[rI,cI+1]]; return nb.some(function(p){ return g[p[0]]&&g[p[0]][p[1]]===n; }); }
+      var last="";
+      cells.forEach(function(c){ if(g[c[0]][c[1]]) return; var n,t=0; do{ n=COMUNS[Math.floor(rnd()*COMUNS.length)]; t++; }while(t<30 && (near(c[0],c[1],n)||n===last)); g[c[0]][c[1]]=n; last=n; });
+      cells.forEach(function(c){
+        var rI=c[0], cI=c[1], n=g[rI][cI], im=el("img");
+        im.src="img/fantasmas/"+n+".png"; im.alt=""; im.decoding="async";
+        var wide=(n==="anjo"||n==="heroi"), hh=wide?gh*.86:gh;
+        im.style.height=hh+"px"; im.style.width="auto";
+        im.style.top=(top+rI*cy+(gh-hh)/2)+"px";
+        var x=14+cI*cx+(rI%2?cx/2:0);
+        im.style[side?"right":"left"]=x+"px";
+        im.style.transform="rotate("+((rnd()-.5)*10)+"deg)";
+        box.appendChild(im);
+      });
+    });
+  }
+  hero.insertBefore(box,hero.firstChild); build();
+  var t; addEventListener("resize",function(){ clearTimeout(t); t=setTimeout(function(){ seed=7; build(); },200); });
+})();
+
+/* ---------------- Quiz ---------------- */
+(function(){
+  var box=document.getElementById("qbox"), stepEl=document.getElementById("qstep"), dots=[].slice.call(document.querySelectorAll("#qsteps i"));
+  var step=0, score={}, answers=[], hist=[];
+  function render(){
+    dots.forEach(function(d,i){ d.classList.toggle("on", i<Math.min(step+1,QUIZ.length)); });
+    if(step>=QUIZ.length) return result();
+    stepEl.textContent="Pergunta "+(step+1)+" de "+QUIZ.length;
+    var s=QUIZ[step]; box.innerHTML="";
+    box.appendChild(el("p","q",s.q));
+    var o=el("div","opts");
+    s.o.forEach(function(op){
+      var b=el("button","",'<span class="ic" aria-hidden="true">'+op.i+'</span><span>'+op.t+'</span><span class="ar" aria-hidden="true">→</span>'); b.type="button";
+      b.addEventListener("click",function(){ hist.push(op); for(var k in op.p) score[k]=(score[k]||0)+op.p[k]; answers.push(op.t); step++; render(); });
+      o.appendChild(b);
+    });
+    box.appendChild(o);
+    if(step>0){ var bk=el("button","back","← Voltar"); bk.type="button"; bk.addEventListener("click",function(){ var op=hist.pop(); for(var k in op.p) score[k]-=op.p[k]; answers.pop(); step--; render(); }); box.appendChild(bk); }
+  }
+  function result(){
+    stepEl.textContent="Pronto!";
+    var rank=CATALOGOS.map(function(c){ return {c:c,v:score[c.nome]||0}; }).sort(function(a,b){ return b.v-a.v; });
+    var best=rank[0].c, alt=rank.slice(1,3).filter(function(x){ return x.v>0; });
+    box.innerHTML="";
+    var r=el("div","result");
+    var dk=el("div","fan open"); dk.appendChild(makeDeck(best,false)); r.appendChild(dk);
+    r.appendChild(el("div","rtx",'<img class="qres-stk" src="img/fantasmas/estrela.png" alt=""><p>A sua combina com</p><h4>'+best.nome+'</h4>'));
+    box.appendChild(r);
+    var why=el("p","why"); why.textContent="Porque você escolheu: "+answers.join(" · ")+"."; box.appendChild(why);
+    if(alt.length){ var al=el("div","alts",'<span>Também combina:</span>'); alt.forEach(function(x){ var a=el("a","altc",x.c.nome+" →"); wire(a,x.c.link,"quiz-alt-"+slug(x.c.nome)); al.appendChild(a); }); box.appendChild(al); }
+    var ct=el("div","res-ctas");
+    var go=el("a","btn btn-gold","Ver a coleção "+best.nome+' <span class="tw">✨</span>'); wire(go,best.link,"quiz-"+slug(best.nome)); ct.appendChild(go);
+    var again=el("button","linkbtn","Refazer o quiz"); again.type="button"; again.addEventListener("click",function(){ step=0; score={}; answers=[]; hist=[]; render(); }); ct.appendChild(again);
+    box.appendChild(ct);
+
+    var f=el("form","lead-form"); f.noValidate=true;
+    f.innerHTML='<label for="lead-email">Quer saber dos lançamentos e ofertas antes de todo mundo?</label>'+
+      '<div class="row"><input id="lead-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com" required><button class="btn btn-sun" type="submit">Quero receber</button></div>'+
+      '<p class="fine">Ao enviar, você aceita receber e-mails da Lumens Box. Seu e-mail não é compartilhado com ninguém e você pode sair quando quiser. Para maiores de 18 anos.</p><p class="ok" id="lead-msg" role="status"></p>';
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      var inp=f.querySelector("input"), msg=f.querySelector("#lead-msg"), v=inp.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ msg.style.color="#b3261e"; msg.textContent="Confira o e-mail. Ele precisa ter @ e um domínio, como nome@gmail.com."; inp.focus(); return; }
+      if(!LEAD_FORM){ msg.style.color="var(--ink-2)"; msg.textContent="O cadastro ainda não está ativo. Siga @lumens.box para não perder os lançamentos."; return; }
+      var data=new FormData(); data.append(LEAD_FORM.email,v); if(LEAD_FORM.resultado) data.append(LEAD_FORM.resultado,best.nome+" | "+answers.join(" / ")); if(LEAD_FORM.origem) data.append(LEAD_FORM.origem,SRC);
+      fetch(LEAD_FORM.url,{method:"POST",mode:"no-cors",body:data}).then(function(){ msg.style.color=""; msg.textContent="Pronto! Você vai receber as novidades da Lumens."; f.querySelector("button").disabled=true; },function(){ msg.style.color="#b3261e"; msg.textContent="Não conseguimos enviar agora. Tente de novo em instantes."; });
+    });
+    box.appendChild(f);
+  }
+  render();
+})();
+
+/* ---------- V2: rotas (#/porque, #/quiz...) e menu ---------- */
+(function(){
+  var ROUTES=["home","porque","personalizada","quiz","duvidas"], body=document.body;
+  var dr=document.getElementById("drawer"), sc=document.getElementById("scrim"), bg=document.getElementById("burger");
+  function open(o){ dr.classList.toggle("on",o); dr.setAttribute("aria-hidden",o?"false":"true"); bg.setAttribute("aria-expanded",o?"true":"false");
+    if(o){ sc.hidden=false; requestAnimationFrame(function(){ sc.classList.add("on"); }); dr.querySelector("a").focus(); } else { sc.classList.remove("on"); setTimeout(function(){ sc.hidden=true; },250); } }
+  bg.addEventListener("click",function(){ open(true); }); sc.addEventListener("click",function(){ open(false); });
+  document.getElementById("drClose").addEventListener("click",function(){ open(false); });
+  addEventListener("keydown",function(e){ if(e.key==="Escape") open(false); });
+  [].forEach.call(dr.querySelectorAll("a"),function(a){ a.addEventListener("click",function(){ open(false); }); });
+  function go(){
+    var h=location.hash||"", route="home", anchor=null;
+    if(h.indexOf("#/")===0){ var p=h.slice(2); if(p==="colecoes"){ anchor="catalogos"; } else if(ROUTES.indexOf(p)>=0) route=p; }
+    else if(h.length>1){ anchor=h.slice(1); var t=document.getElementById(anchor); var pg=t&&t.closest("[data-page]"); if(pg){ var r=pg.getAttribute("data-page").split(" ")[0]; route=r; } }
+    var changed=body.dataset.route!==route; body.dataset.route=route;
+    [].forEach.call(dr.querySelectorAll("a[data-r]"),function(a){ var cur=(a.getAttribute("href")==="#/colecoes"? anchor==="catalogos" : a.dataset.r===route && !(route==="home"&&anchor)); a.toggleAttribute("aria-current",false); if(cur) a.setAttribute("aria-current","page"); });
+    if(anchor){ var el2=document.getElementById(anchor); if(el2) setTimeout(function(){ el2.scrollIntoView({behavior:changed?"auto":"smooth"}); },30); }
+    else if(changed) scrollTo(0,0);
+    dispatchEvent(new Event("resize"));
+  }
+  addEventListener("hashchange",go); go();
+})();
+/* aba vídeo no card do 3D */
+(function(){
+  var v=document.getElementById("vid3"), c=document.getElementById("lamp3d");
+  [].forEach.call(document.querySelectorAll(".vtabs button"),function(b){ b.addEventListener("click",function(){
+    var vid=b.dataset.v==="vid";
+    [].forEach.call(document.querySelectorAll(".vtabs button"),function(x){ x.setAttribute("aria-selected",x===b?"true":"false"); });
+    v.hidden=!vid; if(vid){ v.preload="auto"; var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause();
+    ["dims","hint"].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.visibility=vid?"hidden":""; });
+  }); });
+})();
+document.getElementById("precoMin").textContent = PRECO_A_PARTIR;
+</script>
+<script>(function(){var t=document.getElementById("topbar");function f(){t.classList.toggle("sc",scrollY>8)}addEventListener("scroll",f,{passive:true});f()})();</script>
+</body>
+</html>
