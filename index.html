@@ -345,6 +345,11 @@ section{padding-block:96px}
 /* avaliações */
 .revs-head{display:flex;justify-content:space-between;align-items:center;margin-top:48px}
 .revs-head h3{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.revs-wrap{position:relative}
+.rev-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0b3e5c;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(11,62,92,.25)}
+.rev-arrow:hover{background:#fbc42d}
+.rev-arrow.prev{left:-22px}.rev-arrow.next{right:-22px}
+@media(max-width:700px){.rev-arrow{width:40px;height:40px;font-size:17px}.rev-arrow.prev{left:-6px}.rev-arrow.next{right:-6px}}
 .revs-nav{display:flex;gap:8px}
 .revs-nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint-3);color:var(--ink);font-size:18px;cursor:pointer}
 .revs-nav button:hover{background:#fbc42d;color:#0b3e5c}
@@ -789,8 +794,8 @@ body:not([data-route]) [data-page~="home"]{display:block}
       <div class="pf pf-o"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 1.6 2.9-.1.9 2.7 2.3 1.8-.9 2.8.9 2.8-2.3 1.7-.9 2.8-2.9-.1L12 21l-2.4-1.6-2.9.1-.9-2.8-2.3-1.7.9-2.8-.9-2.8 2.3-1.8.9-2.7 2.9.1z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span><b>Indicado</b><span>selo Vendedor Indicado</span></div>
       <div class="pf pf-g"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><b>24h</b><span>envio dos modelos prontos</span></div>
     </div>
-    <div class="revs-head"><h3>O que dizem na Shopee</h3><div class="revs-nav"><button type="button" id="revPrev" aria-label="Avaliação anterior">←</button><button type="button" id="revNext" aria-label="Próxima avaliação">→</button></div></div>
-    <div class="revs" id="revs"></div>
+    <div class="revs-head"><h3>O que dizem na Shopee</h3></div>
+    <div class="revs-wrap"><button type="button" class="rev-arrow prev" id="revPrev" aria-label="Avaliação anterior">←</button><div class="revs" id="revs"></div><button type="button" class="rev-arrow next" id="revNext" aria-label="Próxima avaliação">→</button></div>
     <p class="more-faq"><a href="#/duvidas">Ainda com dúvida? Veja como comprar, prazos e garantia →</a></p>
   </div>
   </div>
