@@ -871,7 +871,7 @@ var LOJA_ID = "1343574773";
 function anuncio(id){ return "https://shopee.com.br/product/" + LOJA_ID + "/" + id; }
 function busca(p){ return "https://shopee.com.br/shop/" + LOJA_ID + "/search?keyword=" + encodeURIComponent(p); }
 
-function colecao(id){ return "https://shopee.com.br/lumensbox?shopCollection="+id+"#product_list"; }
+function colecao(id){ return "https://shopee.com.br/search?shop=1343574773&shopCollection="+id; }
 var LINKS = {
   loja: "https://shopee.com.br/lumensbox",
   personalizada: anuncio("22694672692"),
@@ -938,6 +938,11 @@ var PORQUE = [
    Enquanto estiver vazio, a página mostra cartões marcados "falta colar". Nunca invente avaliação. */
 var AVALIACOES = [
   /* Transcritas dos prints da Shopee escolhidos pelo Tiago (28/11/2026). Texto exato; nome mascarado. */
+  /* 6/12/2026: 4 avaliações mandadas pelo Senhor. Texto exato; nome mascarado. */
+  {nome:"l***8", fotos:["img/rev/r10-1.jpg","img/rev/r10-2.jpg"], data:"05/12/2026", produto:"Dragon Ball", estrelas:5, texto:"Sério sem palavras pra expressar essa perfeição 🤌🏻 vocês não tem noção o capricho isso está muito lindo 😻 parabéns pelo trabalho vou super indicar porq é perfeito o trabalho e ainda levei a sorte de ganhar uma arte extra isso me deixou mais feliz ainda 😻😻😻😻"},
+  {nome:"a***w", fotos:["img/rev/r9-1.jpg","img/rev/r9-2.jpg","img/rev/r9-3.jpg"], data:"05/12/2026", produto:"Personalizada", estrelas:5, texto:"Muito satisfeito com a compra , chegou super rápido veio super embalado o vendedor enviou um brinde , parabéns pelo profissionalismo , Deus te Abencoa🙌 🙏"},
+  {nome:"o***3", fotos:["img/rev/r11-1.jpg"], data:"29/11/2026", produto:"Dragon Ball", estrelas:5, texto:"Produtos bem embalado,ótima qualidade recomendo bastante promete o que cumpre muito obrigado pela entrega rápida"},
+  {nome:"c***4", fotos:["img/rev/r12-1.jpg","img/rev/r12-2.jpg"], data:"25/11/2026", produto:"", estrelas:5, texto:"Muito foda! Produto excelente, bem feito e com qualidade. Recomendo."},
   {nome:"l***y", fotos:["img/rev/r1-1.jpg","img/rev/r1-2.jpg","img/rev/r1-3.jpg","img/rev/r1-4.jpg"], data:"13/11/2026", produto:"Pokémon", estrelas:5, texto:"Muito lindo e delicado! Recebi no dia seguinte por morar na mesma cidade! Rs A luz pode ser ajustada e, pro que eu vou usar, que é só pra não ficar no escuro total kk, é muito lindo e útil! Tô apaixonada. Comprei um pro quarto e um pro escritório. :) Veio com tudo certinho, com cabo e o carregador da tomada! Já estou planejando pedir outros modelos pra presentear no natal. Kkk"},
   {nome:"j***s", fotos:["img/rev/r2-1.jpg","img/rev/r2-2.jpg"], data:"24/10/2026", produto:"Pokémon", estrelas:5, texto:"Gente e a coisa mais linda, meu irmão amou, o Led e maravilhoso, meu irmão ficou encantado, comprem sem medo"},
   {nome:"l***8", data:"05/06/2026", produto:"Com sua foto", estrelas:5, texto:"Eu fiquei completamente apaixonada na minha luminária. Expliquei direitinho pra vendedora como eu queria homenagear meu pai e saiu muito além do esperado."},
@@ -1060,25 +1065,44 @@ var intro=document.getElementById("s-intro");
       ty = er.bottom - GH/2 - GH*tscale*0.5 - 4;
       return;
     }
-    // Rolando: passeia de um lado para o outro acompanhando a rolagem (como na primeira versão),
-    // sempre inteiro na tela; se for cobrir o 3D ou o vídeo, vai para o lado oposto.
-    tscale = vw<600 ? .26 : .32;
-    var sz=GW*tscale, hv=sz*.42+14;
+    // Rolando: passeia livre pela tela, mas escolhe sempre um lugar vazio (entre blocos, nas margens).
+    // A escolha é refeita a cada ~180 ms e só troca de lugar se o novo for bem melhor (sem "pulos").
+    tscale = vw<600 ? .22 : .3;
+    var now=performance.now();
+    if(now-lastPick<180 && pick){ tx=pick[0]-GW/2; ty=pick[1]-GH/2; return; }
+    lastPick=now;
+    var sz=GW*tscale, hv=sz*.42+8, top0=(vw<600?64:80)+sz*.6, bot0=vh-sz*.6-(vw<600?24:40);
+    var rs=contentRects(vh);
     var doc=document.documentElement.scrollHeight - vh;
     var p = Math.min(1, Math.max(0, (sy-ih*0.5)/(doc-ih*0.5)));
-    var side = Math.sin(p*Math.PI*5);
-    var x = vw/2 + side*(vw/2 - hv), y = vh*0.56 + Math.cos(p*Math.PI*7)*vh*0.07;
-    var hi=[].map.call(document.querySelectorAll(AVOID_HI),function(e){ return e.getBoundingClientRect(); }).filter(function(q){ return q.bottom>0 && q.top<vh && q.width>0; });
-    if(overlap(x,y,sz,hi)>0){
-      var cands=[[vw-x,y],[hv,y],[vw-hv,y]];
-      hi.forEach(function(q){ cands.push([x,q.top-sz*.6-6],[x,q.bottom+sz*.6+6],[hv,q.top-sz*.6-6],[vw-hv,q.bottom+sz*.6+6]); });
-      var bv=overlap(x,y,sz,hi), lim=function(c){ return c[1]>sz*.6+10 && c[1]<vh-sz*.6-90; };
-      cands.forEach(function(c){ if(!lim(c)) return; var v=overlap(c[0],c[1],sz,hi); if(v<bv){ bv=v; x=c[0]; y=c[1]; } });
+    var px = vw/2 + Math.sin(p*Math.PI*5)*(vw/2-hv), py = top0 + (bot0-top0)*(.5+Math.cos(p*Math.PI*7)*.3);
+    var gx0=X+GW/2, gy0=Y+GH/2;
+    function score(x,y){ return overlapW(x,y,sz,rs)*1 + (Math.abs(x-px)/vw + Math.abs(y-py)/vh)*sz*sz*.12 + (Math.hypot(x-gx0,y-gy0)/Math.max(vw,vh))*sz*sz*.25; }
+    var best=null, bs=1e12, cols=vw<600?5:9, rows=9;
+    for(var i=0;i<cols;i++) for(var j=0;j<rows;j++){
+      var x=hv+(vw-2*hv)*i/(cols-1), y=top0+(bot0-top0)*j/(rows-1), sc=score(x,y);
+      if(sc<bs){ bs=sc; best=[x,y]; }
     }
-    tx = x-GW/2; ty = y-GH/2;
+    if(!pick || score(pick[0],pick[1]) > bs*1.35 + sz*sz*.04) pick=best;
+    tx = pick[0]-GW/2; ty = pick[1]-GH/2;
   }
-  function say(text,ms){
-    bub.textContent=text; bub.classList.add("on"); bubT=performance.now()+(ms||3000);
+  var pick=null, lastPick=0;
+  var AVOID_ALL=".viewer,.phone,.btn,.title,.kicker,.lead,.q,h1,h2,h3,h4,p,img,video,canvas,summary,blockquote,figcaption,button,input,.specs,.sp,.altc,.fan,li";
+  var HEAVY=/^(IMG|VIDEO|CANVAS|BUTTON|A|INPUT)$/;
+  function contentRects(vh){
+    var out=[];
+    [].forEach.call(document.querySelectorAll(AVOID_ALL),function(e){
+      if(g.contains(e)||bub.contains(e)) return;
+      var q=e.getBoundingClientRect(); if(q.bottom<0||q.top>vh||q.width<2||q.height<2) return;
+      var w=(HEAVY.test(e.tagName)||/viewer|phone|btn|fan/.test(e.className))?4:2;
+      out.push({left:q.left,right:q.right,top:q.top,bottom:q.bottom,w:w});
+    });
+    return out;
+  }
+  function overlapW(cx,cy,s,rs){ var a=0, l=cx-s*.45, r=cx+s*.45, t=cy-s*.55, b=cy+s*.55;
+    rs.forEach(function(q){ var w=Math.min(r,q.right)-Math.max(l,q.left), h=Math.min(b,q.bottom)-Math.max(t,q.top); if(w>0&&h>0) a+=w*h*q.w; }); return a; }
+  function say(text,ms,auto){
+    bub.auto=!!auto; bub.textContent=text; bub.classList.add("on"); bubT=performance.now()+(ms||3000);
   }
   function placeBubble(){
     var sz=GW*scale, gx=X+GW/2, gy=Y+GH/2, bw=bub.offsetWidth, bh=bub.offsetHeight, W=innerWidth, H=innerHeight;
@@ -1100,7 +1124,7 @@ var intro=document.getElementById("s-intro");
   (function blink(){ g.classList.add("blink"); setTimeout(function(){g.classList.remove("blink");},130); setTimeout(blink, 2200+Math.random()*3200); })();
   // Fala ao entrar numa seção nova
   if("IntersectionObserver" in window){
-    var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && e.target!==lastSec){ lastSec=e.target; if(e.target.id!=="s-intro"||performance.now()>2500) say(e.target.dataset.tip); } }); },{rootMargin:"-45% 0px -45% 0px"});
+    var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && e.target!==lastSec){ lastSec=e.target; if(e.target.id!=="s-intro"||performance.now()>2500) say(e.target.dataset.tip,3000,true); } }); },{rootMargin:"-45% 0px -45% 0px"});
     secs.forEach(function(s){ so.observe(s); });
   }
   setTimeout(function(){ say(secs[0].dataset.tip, 4200); lastSec=secs[0]; }, 1800);
@@ -1108,7 +1132,7 @@ var intro=document.getElementById("s-intro");
   function frame(t){
     target();
     {
-      vx += (tx-X)*0.02; vy += (ty-Y)*0.02; vx*=0.86; vy*=0.86; X+=vx; Y+=vy;
+      vx += (tx-X)*0.02; vy += (ty-Y)*0.02; vx*=0.86; vy*=0.86; var sp=Math.hypot(vx,vy), vm=innerWidth<600?7:10; if(sp>vm){ vx*=vm/sp; vy*=vm/sp; } X+=vx; Y+=vy;
       scale += (tscale-scale)*0.08;
       var hwv=GW*scale*.42+12; X=Math.max(hwv-GW/2, Math.min(innerWidth-hwv-GW/2, X));
     }
@@ -1122,7 +1146,10 @@ var intro=document.getElementById("s-intro");
     if(mx>=0){ var cx=X+GW/2, cy=Y+GH/2; var dx=mx-cx, dy=my-cy, d=Math.hypot(dx,dy)||1; ex=dx/d*5; ey=dy/d*4.5; }
     else { ex=Math.sin(t/1700)*3; }
     eyes.setAttribute("transform","translate("+ex.toFixed(2)+" "+ey.toFixed(2)+")");
-    if(bub.classList.contains("on")){ placeBubble(); if(t>bubT) bub.classList.remove("on"); }
+    if(bub.classList.contains("on")){ placeBubble();
+      if(t>bubT) bub.classList.remove("on");
+      else if(bub.auto && innerWidth<700 && scrollY>intro.offsetHeight*0.5){ var br=bub.getBoundingClientRect(), ar=br.width*br.height||1;
+        if(overlapRect(br.left,br.top,br.width,br.height,contentRects(innerHeight))/ar > .18) bub.classList.remove("on"); } }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
