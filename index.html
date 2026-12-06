@@ -512,6 +512,7 @@ body:not([data-route]) [data-page~="home"]{display:block}
 #s-faq:not(.band) .pf-y b{color:#0b3e5c!important}
 #s-faq:not(.band) .proof .pf{background:rgba(255,255,255,.6)}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d23b2778-3632-4d14-b0b2-f80fd24209d1" data-domains="lumensbox.com.br"></script>
 </head>
 <body>
 
@@ -980,7 +981,7 @@ function tagUrl(url, camp){
   try{ var u=new URL(url); if(/shopee\.com\.br$/.test(u.hostname)){ u.searchParams.set("utm_source",SRC); u.searchParams.set("utm_medium","landing"); u.searchParams.set("utm_campaign",camp); } return u.toString(); }catch(e){ return url; }
 }
 function wire(a,url,camp){ a.href=tagUrl(url,camp); a.target="_blank"; a.rel="noopener";
-  a.addEventListener("click",function(){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:"clique-shopee/"+camp+"/"+SRC, title:"Clique Shopee: "+camp, event:true}); }catch(e){} }); }
+  a.addEventListener("click",function(){ try{ if(window.umami&&umami.track) umami.track("clique-shopee",{destino:camp, origem:SRC}); }catch(e){} }); }
 function slug(s){ return s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
 function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 
