@@ -978,7 +978,8 @@ var SRC = (q.get("src") || q.get("utm_source") || "site").replace(/[^a-z0-9_-]/g
 function tagUrl(url, camp){
   try{ var u=new URL(url); if(/shopee\.com\.br$/.test(u.hostname)){ u.searchParams.set("utm_source",SRC); u.searchParams.set("utm_medium","landing"); u.searchParams.set("utm_campaign",camp); } return u.toString(); }catch(e){ return url; }
 }
-function wire(a,url,camp){ a.href=tagUrl(url,camp); a.target="_blank"; a.rel="noopener"; }
+function wire(a,url,camp){ a.href=tagUrl(url,camp); a.target="_blank"; a.rel="noopener";
+  a.addEventListener("click",function(){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:"clique-shopee/"+camp+"/"+SRC, title:"Clique Shopee: "+camp, event:true}); }catch(e){} }); }
 function slug(s){ return s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
 function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 
