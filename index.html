@@ -870,6 +870,7 @@ var LOJA_ID = "1343574773";
 function anuncio(id){ return "https://shopee.com.br/product/" + LOJA_ID + "/" + id; }
 function busca(p){ return "https://shopee.com.br/shop/" + LOJA_ID + "/search?keyword=" + encodeURIComponent(p); }
 
+function colecao(id){ return "https://shopee.com.br/lumensbox?shopCollection="+id+"#product_list"; }
 var LINKS = {
   loja: "https://shopee.com.br/lumensbox",
   personalizada: anuncio("22694672692"),
@@ -909,18 +910,18 @@ var ARTES_3D = [
 
 /* Catálogos em leque: 3 fotos por coleção (a do meio fica na frente). Sem foto = carta com o nome. */
 var CATALOGOS = [
-  {nome:"Pokémon",       fotos:["img/col-pokemon-1.jpg"],                                              link:anuncio("58220199752"), selo:"Mais vendido"},
-  {nome:"Dragon Ball",   fotos:["img/col-dbz-1.jpg"],                                              link:anuncio("58218045249")},
-  {nome:"GTA 6",         fotos:["img/col-gta-1.jpg","img/f-gta1.jpg","img/f-gta2.jpg","img/f-gta3.jpg"], link:anuncio("58272521812"), selo:"Em alta"},
-  {nome:"Naruto",        fotos:["img/col-naruto-1.jpg","img/f-nar3.jpg","img/f-nar1.jpg","img/f-nar2.jpg"], link:anuncio("58207292232")},
-  {nome:"Jujutsu Kaisen",fotos:["img/col-jjk-1.jpg","img/f-jjk2.jpg","img/f-jjk3.jpg","img/f-jjk1.jpg"], link:anuncio("58258178308")},
-  {nome:"Zelda",         fotos:["img/col-zelda-1.jpg","img/f-zel3.jpg","img/f-zel1.jpg","img/f-zel2.jpg"], link:busca("zelda"), selo:"Novo"},
-  {nome:"One Piece",     fotos:["img/col-onepiece-1.jpg","img/f-zoro.jpg"],                              link:anuncio("58222750341")},
-  {nome:"Demon Slayer",  fotos:["img/col-demon-1.jpg"],                                              link:busca("demon slayer")},
-  {nome:"Bleach",        fotos:["img/col-bleach-1.jpg","img/f-ichigo.jpg"],                            link:anuncio("58212029982")},
-  {nome:"Berserk",       fotos:["img/col-berserk-1.jpg"],                                              link:anuncio("58272775632")},
-  {nome:"K-pop",         fotos:["img/col-kpop-1.jpg","img/f-kpop.jpg"],                              link:anuncio("22899156314")},
-  {nome:"Com sua foto",  fotos:["img/col-foto-1.jpg"],                     link:anuncio("22694672692")}
+  {nome:"Pokémon",       fotos:["img/col-pokemon-1.jpg"],                                              link:colecao(402262466), selo:"Mais vendido"},
+  {nome:"Dragon Ball",   fotos:["img/col-dbz-1.jpg"],                                              link:colecao(402262467)},
+  {nome:"GTA 6",         fotos:["img/col-gta-1.jpg","img/f-gta1.jpg","img/f-gta2.jpg","img/f-gta3.jpg"], link:colecao(402262476), selo:"Em alta"},
+  {nome:"Naruto",        fotos:["img/col-naruto-1.jpg","img/f-nar3.jpg","img/f-nar1.jpg","img/f-nar2.jpg"], link:colecao(402262473)},
+  {nome:"Jujutsu Kaisen",fotos:["img/col-jjk-1.jpg","img/f-jjk2.jpg","img/f-jjk3.jpg","img/f-jjk1.jpg"], link:colecao(402262474)},
+  {nome:"Zelda",         fotos:["img/col-zelda-1.jpg","img/f-zel3.jpg","img/f-zel1.jpg","img/f-zel2.jpg"], link:colecao(402262477), selo:"Novo"},
+  {nome:"One Piece",     fotos:["img/col-onepiece-1.jpg","img/f-zoro.jpg"],                              link:colecao(402262468)},
+  {nome:"Demon Slayer",  fotos:["img/col-demon-1.jpg"],                                              link:colecao(402262475)},
+  {nome:"Bleach",        fotos:["img/col-bleach-1.jpg","img/f-ichigo.jpg"],                            link:colecao(402262472)},
+  {nome:"Berserk",       fotos:["img/col-berserk-1.jpg"],                                              link:colecao(402262469)},
+  {nome:"K-pop",         fotos:["img/col-kpop-1.jpg","img/f-kpop.jpg"],                              link:colecao(402262478)},
+  {nome:"Com sua foto",  fotos:["img/col-foto-1.jpg"],                     link:colecao(402262464)}
 ];
 
 var PORQUE = [
