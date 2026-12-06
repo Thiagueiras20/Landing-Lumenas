@@ -552,7 +552,7 @@ body:not([data-route]) [data-page~="home"]{display:block}
     </div>
 </div></div>
 <!-- 1. ABERTURA -->
-<header class="hero" id="s-intro" data-page="home" data-tip="Oi! Eu sou o Lumi. Rola pra baixo que eu te mostro tudo.">
+<header class="hero" id="s-intro" data-page="home" data-tip="Oi! Eu sou o Lumi. Role pra baixo que eu te mostro tudo.">
   <div class="wrap">
     <div class="hero-grid">
       <div id="ghostSpot" aria-hidden="true"></div>
@@ -1127,7 +1127,7 @@ var intro=document.getElementById("s-intro");
     var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && e.target!==lastSec){ lastSec=e.target; if(e.target.id!=="s-intro"||performance.now()>2500) say(e.target.dataset.tip,3000,true); } }); },{rootMargin:"-45% 0px -45% 0px"});
     secs.forEach(function(s){ so.observe(s); });
   }
-  setTimeout(function(){ say(secs[0].dataset.tip, 4200); lastSec=secs[0]; }, 1800);
+  setTimeout(function(){ if(intro.offsetHeight>0 && scrollY<intro.offsetHeight*0.5){ say(secs[0].dataset.tip, 4200); lastSec=secs[0]; } }, 1800);
   target(); X=tx; Y=ty;
   function frame(t){
     target();
